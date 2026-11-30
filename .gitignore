@@ -1,0 +1,66 @@
+# 基于第三届 E² 杯官方模板 reference/official/参赛仓库模板/gitignore模板.txt 建立
+# 注意：切勿忽略源代码、原理图、PCB 工程、实验原始数据、最终报告 PDF 与 LaTeX 源文件
+
+# ===== 操作系统与编辑器 =====
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# ===== LaTeX 编译临时文件（注意：切勿忽略 .tex 和最终 .pdf）=====
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# ===== Keil MDK / STM32CubeIDE / CMake / PlatformIO =====
+*.o
+*.d
+*.crf
+*.axf
+*.dep
+*.lst
+*.map
+*.lnp
+*.scvd
+*.uvguix.*
+*.uvoptx
+JLinkLog.txt
+Debug/
+Release/
+build/
+cmake-build-*/
+.pio/
+Objects/
+Listings/
+
+# ===== Python / OpenCV / 机器学习 =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ===== KiCad / Altium / 立创 EDA 临时缓存 =====
+*-backups/
+*.bak
+*.lck
+*.kicad_prl
+fp-info-cache
+History/
+__Previews/
+*.SchDocPreview
+*.PcbDocPreview

@@ -6,7 +6,7 @@
 
 **双击本地 [图文项目书](docs/PROJECT_GUIDE.html)**。可离线阅读，打开后选择当前实验；现场卡可直接打印。
 
-[团队执行计划（5 个有效工程周）](project/EXECUTION_PLAN.md) · [任务卡与里程碑](team/TASKS.md) · [台架预约与走法](experiments/BENCH_SESSIONS.md)
+[团队执行计划（3 周交作品）](project/EXECUTION_PLAN.md) · [任务卡与里程碑](team/TASKS.md) · [台架预约与走法](experiments/BENCH_SESSIONS.md)
 
 |我现在要做什么|打开|
 |---|---|

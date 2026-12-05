@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>E² Scope · 硬件装配台</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f0f4f3;color:#18323b;font:16px/1.68 "Microsoft YaHei",sans-serif}main{max-width:1060px;margin:auto;background:white;padding:2rem 3.4rem}header{padding:1.2rem 0;border-bottom:3px solid #185c68}h1{font-size:2.45rem;line-height:1.2;margin:0}h2{margin:2.5rem 0 .6rem;font-size:1.55rem;color:#0f5460}h3{margin:1.4rem 0 .3rem}a{color:#005d77}nav{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;padding:.7rem 0}p{margin:.6rem 0}table{width:100%;border-collapse:collapse;margin:.8rem 0}th,td{text-align:left;vertical-align:top;padding:.45rem .65rem;border-bottom:1px solid #bfd2d1}th{background:#edf5f4}li{margin:.3rem 0}figure{margin:1rem 0}img{max-width:100%;border:1px solid #c5d4d5}figcaption,small{font-size:.9rem;color:#45636e}.note{padding:.6rem 1rem;border-left:4px solid #cb843d;background:#fff4df}code{font-family:Consolas,monospace}button{font:inherit;border:1px solid #6a9397;background:white;border-radius:4px;padding:.25rem .7rem;cursor:pointer}summary{color:#005d77;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d90}@media(max-width:650px){main{padding:1rem}.scroll{overflow:auto}th,td{padding:.3rem;font-size:.87rem}}@media print{body,main{background:white;padding:0}nav,button{display:none}table{font-size:10pt}tr,figure{break-inside:avoid}h2,h3{break-after:avoid}}</style>
+<main><header><h1>一台双通道示波器怎么装</h1>
+<p>拿出标有「参赛」的 BusBoard、1 块 NUCLEO-H753ZI、1 块微雪 18366 和 3 颗 OPA2320。练习板独立留给无源焊接练习；2 颗运放保留备用。本文所有电压和幅值均为<strong>设计预期</strong>，现场另填实读数。</p>
+<nav><a href="#prep">到货与练焊</a><a href="#map">焊盘与原理图</a><a href="#wire">线束与插头</a><a href="#power">逐级上电</a><a href="#case">装盒</a><a href="#cal">校准</a><a href="#fault">排障</a></nav>
+<p><a href="drawings/print.pdf">打印六张图（A4 横向 PDF）</a>　<a href="drawings/tables.html">逐引脚表与逐线焊接表</a>　<a href="FINAL_BOM.md">订单及部件分配</a></p></header>
+
+<h2 id="prep">到货先做这三件事</h2>
+<ol><li>按订单清点，在两块原型板侧面和盒盖上分别写「练习」「参赛」。拍下 Nucleo 背面 MB1364 与修订号、屏的 18366 标识、OPA 和 BAS70 的防静电袋标签。称作 CH1、CH2 的是同一台仪器的两个输入。</li>
+<li>只接信号源和参考示波器也能熟悉台位。源关闭输出，BNC 直连，源负载显示 Hi-Z、示波器高阻和 DC；核实通道倍率。先送 1 kHz、2.00 Vpp、50% 方波，再送 1 kHz、50 mVpp 正弦，存设定、实读数与图。这两条记录属于参考仪器。</li>
+<li>在练习板焊两只备用 10 kΩ 首尾相接。电源下端接底面地，上端接限流 3.3 V，量中点应接近电源一半。断电练相邻焊盘锡桥、吸锡带除桥和穿线双面焊。确认会读万用表后再拆正式元件袋。</li></ol>
+<p class="note">只测低压、共地的信号发生器输出。台式示波器探头地夹与 BNC 外壳通常连保护地，两路地夹都接本机 GND。插拔 ADC 或改 JP2 前关闭源与电源。</p>
+
+<h2 id="map">在实板上找坐标，再对着图焊</h2>
+<p>BusBoard 官方规格为 50 × 80 mm、42 mil 方焊盘、中心距 50 mil（1.27 mm），顶面各焊盘独立，底面整片铜地，小孔无金属化。将长边水平、顶面字朝上；以<strong>板几何中心左上最近的一个小孔所在方焊盘</strong>作 G0（0,0），美纹胶标定。向右 X 增、向下 Y 增。先数 X=−20、+20，确认有小孔且从左至右距离为 50.8 mm。三孔均穿短裸线、上下两面焊；若板版型不同，选同区域最近的空孔，记录 G1/G2 实际坐标，再把该地线接到实际孔。</p>
+<p>先定位纸上外框内的 U1、U2、U3 和模拟输入面。顶面图只放大用到的焊盘区域，坐标是<strong>数格用</strong>的，孔径与外壳开孔均按实物。底面朝上时，X 的正方向会在左手边。先用万用表验证相邻空焊盘之间开路，三个地孔在背面铜上互通；信号焊盘下如恰有小孔，控制焊锡量并复查对底地绝缘。</p>
+<figure><a href="drawings/pads-top.svg"><img src="drawings/pads-top.svg" alt="参赛前端顶面逐格元件位置"></a><figcaption>点图放大。U1 为 CH1、U2 为 CH2、U3 为基准。芯片圆点为 1 脚。</figcaption></figure>
+<p><a href="drawings/pads-bottom.svg">翻面查三个接地点</a>　<a href="drawings/wires-top.svg">看顶面桥线的两端</a>　<a href="drawings/tables.html">按器件定位与焊线号查两端坐标</a>　<a href="drawings/pins.csv">导出引脚 CSV</a>　<a href="drawings/jumpers.csv">导出板内桥线 CSV</a></p>
+<ol><li><b>先低后高。</b>一只电阻/电容跨图中相邻两格。镊子夹住，先给一端焊盘预上少锡，定位后焊另一端。pF 和 nF 长得一样，每次只开一种料；按 R/C 号逐只贴。板边放 C0 的供电入口和三根地针。</li>
+<li><b>核芯片顶视引脚。</b>SOIC8 的点或缺口靠 1 脚，从 1 沿左边向下 2、3、4，再从右下向上 5、6、7、8。U1/U2/U3 顶面图中两排脚间距为四格；实物先干放，所有脚均压住对应焊盘，固定对角脚，再焊其余脚。实装用 SOIC-8 D 封装。SOT23 单脚朝上为 3，下面左为 1、右为 2；D1/D2 的 1 接地、2 接 3V3、3 接各自 SUM。焊好用放大镜看桥锡。</li>
+<li><b>先焊基准区，再按通道焊。</b>领 U3 区 R31–R34、C31–C33、C0；再装同号器件首位为 1 的 CH1，最后首位为 2 的 CH2。R13/R23 为 909 Ω，R14/R24 为 100 Ω。每颗运放附近的 100 nF 跨 8 脚电源与本地地；C31/C32 在分压中点。47 pF 留给 ADC 插头端。</li>
+<li><b>按 W 表加导线。</b>清单中的每一行均为一根导线，焊完一行测该对端点导通。相邻格优先做短小锡桥；越过其他焊盘、导线或芯片用绝缘线，沿器件外侧绕，保持高阻 SUM 及其反馈回路最短。红线 3V3、黑线 GND，其他线两端标网名，三只地孔都要通到底铜。以 24 AWG 导线做远处电源和地干线，细焊盘用单股短引线过渡并加固定。</li>
+<li><b>装板外端子。</b>下表逐项接，不猜丝线颜色。BNC 中心 → 当路 R11/R21 的 IN 端；BNC 外壳/屏蔽层 → 对应地孔。用短 RG174 并把输入 120 kΩ 靠近座，切屏蔽线前留够穿盒、返修长度。输出从 R15/R25 的 ADC 端经一根短绝缘线伴随返回地到对应 ADC 插头。每个 ADC 插头用一块已核连通的 SOP8 转板作接线片：把 47 pF 焊在相邻两个隔离的 SOIC 焊盘上，一端接 ADC 信号，另一端接就近主板地；核转板实际扇出和两端对地通断。牢固固定在主板连接器边，缩短电容至 ADC 引线。</li></ol>
+<details open><summary>电路图 · 两路信号和公共电路</summary>
+<figure><a href="drawings/channel-1.svg"><img src="drawings/channel-1.svg" alt="一路两级运放、输入保护和量程电路"></a><figcaption>CH1 信号图。CH2 使用独立器件，输出接 PB1。</figcaption></figure>
+<p><a href="drawings/channel-2.svg">CH2 独立原理图</a>　<a href="drawings/common.svg">全部参考、电源、显示与控制接线原理图</a>　<a href="drawings/schematic.py">可编辑图源</a>　<a href="drawings/board.py">焊盘、网络与桥线图源</a></p></details>
+
+<h2 id="wire">六脚拨钮、屏与 Nucleo 线束</h2>
+<p><b>拨钮先用通断档认脚。</b>从焊片侧观察，每次拨动，在一刀的三个脚中始终能轮流连到两侧的为公共脚。找出两套互不相通的三脚组，贴 A、B；同一拨动方向两刀都接通的那端标「小」，反向标「宽」。实际扳杆方向可能与焊片位置相反。每只开关 A 中接当路 100 Ω 的 GAIN 端，A 小接 U3.7，A 宽空置。B 中接对应 GPIO，B 小接数字地，B 宽空置。面板靠近模拟板；让 A 刀的连接尽可能短，目标数厘米以内，单独捆扎 LCD 线。</p>
+<div class="scroll"><table><thead><tr><th>外部端</th><th>板上 Zio 针（顶视）</th><th>逐线核对</th></tr></thead><tbody>
+<tr><td>模拟板 3V3、GND</td><td>CN8-7、CN10-3 AGND</td><td>CN8-7 分两支分送模拟板与 LCD；电源支线在板旁分开</td></tr>
+<tr><td>CH1 ADC、CH2 ADC</td><td>PA6 CN7-12、PB1 CN9-7</td><td>分别为 ADC1_INP3、ADC2_INP5；屏不占用 PA6</td></tr>
+<tr><td>屏 J2.1 VCC、2 GND</td><td>CN8-7 3V3、CN8-11 GND</td><td>按模块背面丝印，用通断档测白座 J2 到另一侧同号 J1 孔，再给每芯贴签</td></tr>
+<tr><td>3 DIN、4 CLK</td><td>PB5 CN7-13、PA5 CN7-10</td><td>SPI1 单向发送，DIN 走 D22</td></tr>
+<tr><td>5 CS、6 DC</td><td>PD14 CN7-16、PD15 CN7-18</td><td>片选低有效，命令低/数据高</td></tr>
+<tr><td>7 RST、8 BL</td><td>PF3 CN7-20、PG12 CN10-2</td><td>复位低脉冲，背光高亮</td></tr>
+<tr><td>SW1.B中、SW2.B中</td><td>PE9 CN10-4、PE11 CN10-6</td><td>GPIO 内部上拉；宽=1、小=0，分别翻拨确认</td></tr>
+<tr><td>红 K1 HOLD、黑 K2 VIEW</td><td>PE14 CN10-8、PE13 CN10-10</td><td>常开按钮各一端接 GPIO，另一端接主板 GND</td></tr>
+</tbody></table></div>
+<p>从 Nucleo 顶面找连接器的 1 脚标记，数奇/偶两列。相邻编号不等于同一列的下一孔。用标签标「CN7-12 / PA6」等双名。USB 数据下载用 CN1 Micro-B，断电置 JP2 的 STLK 1–2；独立运行切断全部供电，置 CHGR 7–8，再把 realme 5 V 接入 CN1。断电再看 JP5 在标 3V3 的 1–2、JP4 有帽。两路 ADC 线先悬空，单一主板供电后按整机手册量 MCU 电源和 ADC 参考，实测上限取二者较低者。5 V 不进入任何 3V3 或 ADC 针。</p>
+
+<h2 id="power">先共地和基准，再接 ADC</h2>
+<p>先拆下 ADC 两根线、LCD、电源线，信号发生器输出关闭。万用表低阻档先短接表笔记引线电阻；查 BNC 壳到三个地孔、运放 4 脚连续，8 脚到 V0 连续。3V3 对地允许充电瞬变，稳定近零电阻要先排锡桥。核 120 kΩ 的色袋和位号，在空载条件量阻；在电路中并联支路可能改变读数。</p>
+<div class="scroll"><table><thead><tr><th>操作与黑表笔位置</th><th>红表笔 / 示波器测点</th><th>设计预期及下一步</th></tr></thead><tbody>
+<tr><td>模拟板单独借低压限流电源，设 3.30 V、初限流 30 mA。源关闭，BNC 中心短接本机地。</td><td>V0 对 G0，各 IC.8 对 .4</td><td>约 3.30 V。三颗双运放静态约 9 mA 量级；持续限流、掉压、芯片升温就断电查极性和锡桥。</td></tr>
+<tr><td>每个 BNC 输入都接地；先置宽档</td><td>U3.3 / .1；U3.5 / .7</td><td>前一对约供电 ×0.4，后一对约供电 ×0.5；分压节点与跟随输出应接近。供电 3.30 V 时约 1.32 / 1.65 V。</td></tr>
+<tr><td>黑笔留 G0；分别查 U1/U2</td><td>2、3 / 1 / 7 / R15 或 R25 输出端</td><td>2、3 约 1.32 V；1 约 1.651 V；宽档 7 约 1.651 V，小档约 1.661 V。偏差先按本机供电重算；相差约 0.1 V 或贴电源轨先查反馈、地和参考。</td></tr>
+<tr><td>撤输入短接。先低幅后增加，宽档送 1 kHz 正弦 1.00 Vpp，无偏置。</td><td>分别看 BNC 实读、U1/2.1、.7、ADC 插头</td><td>一级与宽档输出约 0.251 Vpp，中心约 1.65 V，随输入反相。若先在 BNC 就差一倍，查 Hi-Z/50 Ω 和探头倍率。</td></tr>
+<tr><td>先将源降为 1 kHz 正弦 50 mVpp，再切小档。</td><td>一级和二级输出，直流耦合</td><td>约 12.54 mVpp → 126.5 mVpp，中心约 1.66 V。看噪声、削顶、振铃，宽档恢复后再加大信号。</td></tr>
+<tr><td>宽档对两路分别逐步送到无偏置 5.00 Vpp，然后回到零输入。</td><td>待接 MCU 的两个 ADC 插头</td><td>理论约 1.024–2.278 V，始终在 0 与实测 VDDA 之间。先测参考再看两个端，关闭输出并移除外部 3.3 V。</td></tr>
+<tr><td>所有电源关闭后，模拟板由 Nucleo 的 3V3 分支供电，接地、屏、两 ADC 与按键。只用 CN1 供电。</td><td>CN8-7、各 ADC 脚，板端随输入更新</td><td>先断开信号开机，检查供电/基准；再接 1 kHz 小幅宽档。先只激励 CH1，交换后只激励 CH2，核通道次序和极性。</td></tr>
+</tbody></table></div>
+<p>对于宽档，一级理想输出 = REF132 × (1 + 30.1/120) − Vin × 30.1/120。小档二级输出 = REF165 + (一级输出 − REF165) × 10.09。用实测参考电压代入再看误差。2.2 pF 的反馈电容与 30.1 kΩ 单独估算极点约 2.40 MHz，500 kHz 表现还取决于布线、ADC 采样和修正，须用实板扫频。</p>
+
+<h2 id="case">在练习盒试孔，再固定参赛盒</h2><figure><a href="drawings/enclosure.svg"><img src="drawings/enclosure.svg" alt="盖板与底壳内实物相对位置"></a></figure>
+<ol><li>先把主板（约 133.3 × 70.0 mm）、BusBoard（80 × 50 mm）、屏板（70.5 × 43.3 mm）按实物比例摆在 F 型盒里。200 × 120 × 75 mm 为外尺寸，内柱和盖边占空间。主板沿盒长边，CN1 朝短侧，可让模拟板架在主板上方，绝缘柱须避开排针并留足插拔空间；BNC 外壳、螺母、量程拨钮紧邻各自前端，数字屏线沿另一侧走。</li>
+<li>纸片上描实板安装孔中心、USB 插头截面、屏幕可视窗和固定孔。屏幕横放在盖内，显示有效区 48.96 × 36.72 mm；先在纸样开窗盖到真屏上检视，调整后把纸样贴盒。BNC-50KY 订单的「6 mm」单独复测，游标卡尺量套筒最大外径、螺母对边和防转平边；按钮与开关同法，留够工具能拧螺母的间距。</li>
+<li>空盒钻小导孔，逐级扩到纸样试配尺寸，屏窗从小开再锉边。取出所有电路清理塑料屑。M2/M2.5/M3 依板孔径配合，尼龙垫片绝缘，螺钉不挤压玻璃、不顶到底面焊线。摇动盒子检查无松动，检查屏线和 BNC 不拉焊点。盖内标机号、CH1/CH2、宽/小、HOLD/VIEW，盖外标 USB 5 V 和共地输入。</li>
+<li>检查盖上后 LCD 仍亮、充电头冷启动能开机、操作每个钮、两路同源核对读数，再复测噪声和 500 kHz 幅频。将练习盒与备用线归袋。</li></ol>
+
+<h2 id="cal">校准两路与两档，另留一个验证点</h2>
+<ol><li>每组标板号、通道、开关档、位深、固件和日期。先在 BNC 位置接 T，SDG → T → DUT、T → SDS；SDS 高阻/DC，核同轴和倍率。由参考表测每个实际 DC 电平。宽档可用约 −1.0 V、+1.0 V；小档用约 −0.10 V、+0.10 V，全部先确认 ADC 不削顶。参考 DC 精度不足时与万用表对照，记录实际仪器。</li>
+<li>读取两次稳态样本均值 code1、code2 与端口电压 V1、V2。计算 a=(V2−V1)/(code2−code1)，b=V1−a×code1，输入 V=a×code+b。a 应为负；记录理想与实测分栏，固件中宽档 range=0、小档 range=1（电平取反后）。拟合时以伏特算出的 a 和 b 均乘 10⁶，得到 µV/码和 µV。串口发 <code>CAL 通道 range 位数 a微伏 b微伏</code>、<code>CALSEE</code> 核对，再 <code>SAVE</code>，断电重读。未经实标时屏端 NOMINAL 表示使用设计系数。更换运放、量程元件或参考时重做该组。</li>
+<li>请另一人换到未用于拟合的电压，核回读。参考端设同幅正弦扫 1、10、50、200、350、500 kHz，记录端口 Vpp、ADC Vpp、档位和相对增益。先排削顶/负载/振铃，再用独立频点核修正。双通道用同源 T 分路、等长同型号线、同档，验证 1 kHz 和 10 kHz 的零相差；接两路已同步源，可交换线和通道复核。</li>
+<li>另量输入阻抗。低频在源与 DUT 之间串实测 Rs≈100 kΩ，分别量电阻前后幅度 Vs、Vx，Z并=Rs×Vx/(Vs−Vx)，再按 1/Rin = 1/Z并 − 1/R仪 去除测量负载。两通道各测，给出测量频率、探头阻抗与实测值。低频预期约 120 kΩ。500 kHz 必须考虑电缆/探头电容与相位，低频数值不能用作全频带证明。</li></ol>
+
+<h2 id="fault">按现象回到最近的测点</h2>
+<table><thead><tr><th>现象</th><th>先量哪里</th><th>动作</th></tr></thead><tbody>
+<tr><td>3V3 对地短路或电流大</td><td>断电后检查 8、4 脚和地孔</td><td>先拔屏和主板，逐区查焊桥、翻面镜像与 D1/D2 方向。</td></tr>
+<tr><td>两个通道都贴一边</td><td>U3.1 / .7，再看 .3 / .5</td><td>分压错查上、下电阻，分压正确再查跟随器 1–2 与 6–7 短接。</td></tr>
+<tr><td>仅一通道没波或 ADC 跟不上</td><td>BNC → 一级 1 → 二级 7 → 33 Ω 后 → 连接器</td><td>停在第一个错误节点；两 ADC 对调前先断电。隔离是线束问题、前端问题还是采集配置。</td></tr>
+<tr><td>小档切换后波形削顶</td><td>量 R14/R24 至 REF165 的开关通断；量板端 7 脚</td><td>降回 50 mVpp 再试，查数字读档是否与物理档相符；换档丢弃过渡帧。</td></tr>
+<tr><td>500 kHz 幅值偏小、方波振铃</td><td>同一幅度扫频，对照端口、一级、二级，查输入真值随探头变化</td><td>先缩短反馈/地线、校对补偿 pF、检查高阻端引入的负载；一次改一个值，保存改前后波形。</td></tr>
+<tr><td>背光亮但屏空白、按钮反应错</td><td>查模块白座 J2.3/4、CS/DC/RST、PE14/PE13</td><td>依针号查 SPI 数据/时钟方向和复位；按钮按下要接地。只给 LCD 送测试图再恢复采样。</td></tr>
+<tr><td>断开电脑不能启动</td><td>CN1 电压、JP2 帽实际位置</td><td>断电换 CHGR 7–8，接已核 5 V 适配器，再测 CN8-7 和开机屏。</td></tr>
+</tbody></table>
+<h2>原厂核对页</h2>
+<p>ST UM2407 Rev 6 第 17 页给机械尺寸，第 38–42 页给 Zio 编号；TI 数据手册第 4 页给 SOIC8 顶视；Nexperia 数据手册第 1 页给双串联方向。维修信息见 <a href="TECHNICAL_REVIEW.md">硬件计算</a> 与 <a href="../project/INTERFACE_CONTROL.md">配套接口</a>。</p>
+<p><a href="https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-boards-mb1364-stmicroelectronics.pdf">ST 板级手册</a> · <a href="https://www.ti.com/lit/ds/symlink/opa2320.pdf">TI OPA2320</a> · <a href="https://assets.nexperia.com/documents/data-sheet/BAS70-04.pdf">Nexperia BAS70-04</a> · <a href="https://www.busboard.com/node/70">BusBoard 原板</a> · <a href="https://www.waveshare.com/product/displays/lcd-oled/2.4inch-lcd-module.htm">微雪 18366</a> · <a href="https://files.waveshare.com/upload/1/18/2.4inch_LCD_Module_Sch.pdf">微雪 J1 原理图</a></p></main></html>

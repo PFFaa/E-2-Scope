@@ -1,0 +1,2626 @@
+[
+  {
+    "id": "nucleo",
+    "title": "Nucleo 主板",
+    "spec": "NUCLEO-H753ZI · MB1364",
+    "qty": "1 块",
+    "shape": "nucleo",
+    "group": "板卡",
+    "feature": "白色长板；顶部 CN1 靠右，下方另一端还有用户 USB，不能凭插头形状认。",
+    "check": "顶端是 ST-LINK，右上 JP2。电脑取电用 1–2，充电头取电用 7–8；断电换帽，并核实实板丝印。",
+    "source": "st",
+    "model": "models/nucleo.glb",
+    "hotspots": [
+      {
+        "text": "CN1 · ST-LINK Micro-B",
+        "point": [
+          14,
+          65,
+          4
+        ],
+        "side": "any"
+      },
+      {
+        "text": "JP2 · 供电选择",
+        "point": [
+          25,
+          53,
+          7
+        ],
+        "side": "any"
+      },
+      {
+        "text": "U14 · 主芯片",
+        "point": [
+          0,
+          3,
+          4
+        ],
+        "side": "any"
+      },
+      {
+        "text": "CN13 · 用户 USB",
+        "point": [
+          -14,
+          -65,
+          4
+        ],
+        "side": "any"
+      },
+      {
+        "text": "CN7 / CN10 一侧",
+        "point": [
+          23,
+          -6,
+          6
+        ],
+        "side": "any"
+      },
+      {
+        "text": "CN8 / CN9 一侧",
+        "point": [
+          -23,
+          -6,
+          6
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.08,
+      1.31
+    ],
+    "reference": [
+      "ST UM2407 Rev 6 图4、供电章节",
+      "https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-boards-mb1364-stmicroelectronics.pdf"
+    ]
+  },
+  {
+    "id": "screen",
+    "title": "液晶屏",
+    "spec": "Waveshare 18366 · ILI9341",
+    "qty": "1 块",
+    "shape": "screen",
+    "group": "板卡",
+    "feature": "正面是 2.4 英寸屏，翻到背面读八条线名。",
+    "check": "背面文字朝正，左侧 J2 插座、右侧 J1 焊盘。两处按印字自上而下为 VCC/GND/DIN/CLK/CS/DC/RST/BL。",
+    "source": "ws",
+    "model": "models/screen.glb",
+    "hotspots": [
+      {
+        "text": "J2 · PH2.0 八芯插座",
+        "point": [
+          28,
+          0,
+          -5.7
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "VCC · 顶端",
+        "point": [
+          28,
+          7,
+          -5.7
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "BL · 末端",
+        "point": [
+          28,
+          -7,
+          -5.7
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "J1 · 并联焊盘",
+        "point": [
+          -28,
+          0,
+          -1
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "显示面",
+        "point": [
+          -1,
+          0,
+          2.7
+        ],
+        "side": "top"
+      },
+      {
+        "text": "J2 信号 · VCC",
+        "point": [
+          28,
+          7.0,
+          -5.7
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "J2 信号 · GND",
+        "point": [
+          28,
+          5.0,
+          -5.7
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "J2 信号 · DIN",
+        "point": [
+          28,
+          3.0,
+          -5.7
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "J2 信号 · CLK",
+        "point": [
+          28,
+          1.0,
+          -5.7
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "J2 信号 · CS",
+        "point": [
+          28,
+          -1.0,
+          -5.7
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "J2 信号 · DC",
+        "point": [
+          28,
+          -3.0,
+          -5.7
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "J2 信号 · RST",
+        "point": [
+          28,
+          -5.0,
+          -5.7
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "J2 信号 · BL",
+        "point": [
+          28,
+          -7.0,
+          -5.7
+        ],
+        "side": "bottom"
+      }
+    ],
+    "view": [
+      3.141592653589793,
+      -1.48
+    ],
+    "reference": [
+      "Waveshare 18366 原理图、背面丝印，第1–2页",
+      "https://files.waveshare.com/upload/1/18/2.4inch_LCD_Module_Sch.pdf"
+    ]
+  },
+  {
+    "id": "ph8",
+    "title": "屏线",
+    "spec": "PH2.0 八芯配线",
+    "qty": "随屏核对",
+    "shape": "ph8",
+    "group": "线材",
+    "feature": "一排八个位置，外壳有定位结构，另一端逐芯辨认。",
+    "check": "从已核实的屏端印字向另一端逐芯通断，先贴线名再插主板。线色只作找线辅助。",
+    "source": "ws",
+    "model": "models/ph8.glb",
+    "hotspots": [
+      {
+        "text": "八位定位外壳",
+        "point": [
+          -2,
+          11,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "逐芯贴标签",
+        "point": [
+          12,
+          -14,
+          1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "Waveshare 18366 原理图、背面丝印，第1–2页",
+      "https://files.waveshare.com/upload/1/18/2.4inch_LCD_Module_Sch.pdf"
+    ]
+  },
+  {
+    "id": "proto",
+    "title": "方格原型板",
+    "spec": "BusBoard SP1-50X50-G",
+    "qty": "2 块",
+    "shape": "proto",
+    "group": "板卡",
+    "feature": "顶面独立方形铜盘，背面整片地铜，穿孔无镀层。模型局部放大焊盘。",
+    "check": "板外形 50×80 mm，顶面格距 1.27 mm；跨到背地要穿线并在两面各焊一次。",
+    "source": "bus",
+    "model": "models/proto.glb",
+    "hotspots": [
+      {
+        "text": "顶面独立盘 · 格子放大示意",
+        "point": [
+          -14,
+          9,
+          1.1
+        ],
+        "side": "top"
+      },
+      {
+        "text": "背面连续地铜",
+        "point": [
+          0,
+          3,
+          -1.2
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "穿孔 · 需两面焊",
+        "point": [
+          12.5,
+          0,
+          1.2
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.3,
+      0.99
+    ],
+    "reference": [
+      "BusBoard SP1-50x50-G 原厂规格",
+      "https://www.busboard.com/node/70"
+    ]
+  },
+  {
+    "id": "opa",
+    "title": "双运放",
+    "spec": "OPA2320AIDR · SOIC8 (D)",
+    "qty": "5 颗，装3备2",
+    "shape": "opa",
+    "group": "芯片与开关",
+    "feature": "每侧四只鸥翼形脚。把封装第一脚标记与顶视图对齐。",
+    "check": "顶视第一脚标在左上：左列从上至下 1 OUTA、2 −INA、3 +INA、4 V−；右列从上至下 8 V+、7 OUTB、6 −INB、5 +INB。",
+    "source": "ti",
+    "model": "models/opa.glb",
+    "hotspots": [
+      {
+        "text": "定位点 · 1脚 OUT A",
+        "point": [
+          -7.5,
+          4.875,
+          0.8
+        ],
+        "side": "any"
+      },
+      {
+        "text": "4脚 V−",
+        "point": [
+          -7.5,
+          -4.875,
+          0.8
+        ],
+        "side": "any"
+      },
+      {
+        "text": "8脚 V+",
+        "point": [
+          7.5,
+          4.875,
+          0.8
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.12,
+      1.21
+    ],
+    "reference": [
+      "TI OPAx320 数据手册，D 封装顶视图",
+      "https://www.ti.com/lit/ds/symlink/opa2320.pdf"
+    ]
+  },
+  {
+    "id": "bas",
+    "title": "双肖特基管",
+    "spec": "BAS70-04,215 · SOT23",
+    "qty": "10 颗",
+    "shape": "bas",
+    "group": "芯片与开关",
+    "feature": "一个长边两只脚，另一个长边一只。双二极管在同一个小封装中。",
+    "check": "顶视单脚朝上时左下1为 A1、右下2为 K2、上中3为 K1/A2 共结。包装须有 -04。",
+    "source": "nx",
+    "model": "models/bas.glb",
+    "hotspots": [
+      {
+        "text": "1 脚",
+        "point": [
+          -3,
+          -6,
+          0.8
+        ],
+        "side": "any"
+      },
+      {
+        "text": "2 脚",
+        "point": [
+          3,
+          -6,
+          0.8
+        ],
+        "side": "any"
+      },
+      {
+        "text": "3 脚",
+        "point": [
+          0,
+          6,
+          0.8
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.12,
+      1.21
+    ],
+    "reference": [
+      "Nexperia BAS70-04 数据手册，第1页引脚表",
+      "https://assets.nexperia.com/documents/data-sheet/BAS70-04.pdf"
+    ]
+  },
+  {
+    "id": "sop",
+    "title": "八脚转接板",
+    "spec": "SOP8 转 DIP8",
+    "qty": "10 块",
+    "shape": "sop",
+    "group": "板卡",
+    "feature": "中心两侧各四个细焊盘，外侧间距较大的孔供接线。",
+    "check": "找到第一脚标志后用断电通断档逐网对应；不同厂家的转接板外形、走线可能不同。",
+    "source": "order",
+    "model": "models/sop.glb",
+    "hotspots": [
+      {
+        "text": "芯片焊盘",
+        "point": [
+          -3.1,
+          4.5,
+          0.75
+        ],
+        "side": "any"
+      },
+      {
+        "text": "接线孔 · 通断实测映射",
+        "point": [
+          -8,
+          4.5,
+          0.75
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.12,
+      1.21
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "sot",
+    "title": "三脚转接板",
+    "spec": "SOT23 转 DIP",
+    "qty": "10 块",
+    "shape": "sot",
+    "group": "板卡",
+    "feature": "中央焊区呈二对一，不同版本可有多余孔。",
+    "check": "选能对上本封装三脚的一面，用通断档记每个小盘通向哪个大孔。",
+    "source": "order",
+    "model": "models/sot.glb",
+    "hotspots": [
+      {
+        "text": "芯片焊盘",
+        "point": [
+          -2,
+          -2,
+          0.75
+        ],
+        "side": "any"
+      },
+      {
+        "text": "接线孔 · 通断实测映射",
+        "point": [
+          -8,
+          4.5,
+          0.75
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.12,
+      1.21
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "dpdt",
+    "title": "六脚两档拨钮",
+    "spec": "CAX-MTS202B1-BB-11.7JL",
+    "qty": "4 只",
+    "shape": "toggle",
+    "group": "芯片与开关",
+    "feature": "有机械手柄和六个焊脚；两个独立触点组，每组一公共端分到两边。",
+    "check": "断电在两个档位逐对测通断，先写公共端与两端对应表再接线。手柄指向不可直接代替电气档名。",
+    "source": "cax",
+    "model": "models/dpdt.glb",
+    "hotspots": [
+      {
+        "text": "六脚 · 两组三脚",
+        "point": [
+          -3.7,
+          -5.5,
+          -9.8
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "中列候选公共端 · 量通断",
+        "point": [
+          3.7,
+          0,
+          -9.8
+        ],
+        "side": "bottom"
+      },
+      {
+        "text": "两档拨柄",
+        "point": [
+          0,
+          5,
+          24
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.54,
+      -0.51
+    ],
+    "reference": [
+      "创都 CAX-MTS202B1-BB-11.7JL 产品条目",
+      "https://item.szlcsc.com/58918554.html"
+    ]
+  },
+  {
+    "id": "hold",
+    "title": "HOLD 无锁按钮",
+    "spec": "PBS-11B 红帽",
+    "qty": "5 只",
+    "shape": "button_red",
+    "group": "芯片与开关",
+    "feature": "圆帽、螺纹筒和两只接线脚；按下与松开应能分出两个状态。",
+    "check": "在包签和实物上贴 HOLD，用蜂鸣档检查按下接通、松开断开。",
+    "source": "order",
+    "model": "models/hold.glb",
+    "hotspots": [
+      {
+        "text": "无锁按帽",
+        "point": [
+          0,
+          0,
+          6.6
+        ],
+        "side": "any"
+      },
+      {
+        "text": "两只触点",
+        "point": [
+          2.2,
+          0,
+          -11
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "view",
+    "title": "VIEW 无锁按钮",
+    "spec": "PBS-11B 黑帽",
+    "qty": "5 只",
+    "shape": "button_black",
+    "group": "芯片与开关",
+    "feature": "圆帽、螺纹筒和两只接线脚；按下与松开应能分出两个状态。",
+    "check": "在包签和实物上贴 VIEW，用蜂鸣档检查按下接通、松开断开。",
+    "source": "order",
+    "model": "models/view.glb",
+    "hotspots": [
+      {
+        "text": "无锁按帽",
+        "point": [
+          0,
+          0,
+          6.6
+        ],
+        "side": "any"
+      },
+      {
+        "text": "两只触点",
+        "point": [
+          2.2,
+          0,
+          -11
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "r33",
+    "title": "33 Ω 贴片电阻",
+    "spec": "0805 · 33 Ω · 1%",
+    "qty": "100 颗",
+    "shape": "res",
+    "group": "分值电阻",
+    "feature": "两路 ADC 输出串联隔离。矩形本体两端金属化，同封装外形相同。",
+    "check": "核对独立袋签的单位与数值，断电、离板抽测；外壳可能无清晰字码。",
+    "source": "order",
+    "model": "models/r33.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "r100",
+    "title": "100 Ω 贴片电阻",
+    "spec": "0805 · 100 Ω · 0.1%",
+    "qty": "20 颗",
+    "shape": "res",
+    "group": "分值电阻",
+    "feature": "小信号档增益电阻。矩形本体两端金属化，同封装外形相同。",
+    "check": "核对独立袋签的单位与数值，断电、离板抽测；外壳可能无清晰字码。",
+    "source": "order",
+    "model": "models/r100.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "r909",
+    "title": "909 Ω 贴片电阻",
+    "spec": "0805 · 909 Ω · 0.1%",
+    "qty": "10 颗",
+    "shape": "res",
+    "group": "分值电阻",
+    "feature": "小信号档，与 100 Ω 配套；订货号 RT0805BRD07909RL。矩形本体两端金属化，同封装外形相同。",
+    "check": "核对独立袋签的单位与数值，断电、离板抽测；外壳可能无清晰字码。",
+    "source": "order",
+    "model": "models/r909.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "r10k",
+    "title": "10 kΩ 贴片电阻",
+    "spec": "0805 · 10 kΩ · 0.1%",
+    "qty": "20 颗",
+    "shape": "res",
+    "group": "分值电阻",
+    "feature": "基准分压，共用三颗；两只备用可做练习分压。矩形本体两端金属化，同封装外形相同。",
+    "check": "核对独立袋签的单位与数值，断电、离板抽测；外壳可能无清晰字码。",
+    "source": "order",
+    "model": "models/r10k.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "r15k",
+    "title": "15 kΩ 贴片电阻",
+    "spec": "0805 · 15 kΩ · 0.1%",
+    "qty": "20 颗",
+    "shape": "res",
+    "group": "分值电阻",
+    "feature": "1.32 V 基准分压上臂。矩形本体两端金属化，同封装外形相同。",
+    "check": "核对独立袋签的单位与数值，断电、离板抽测；外壳可能无清晰字码。",
+    "source": "order",
+    "model": "models/r15k.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "r301k",
+    "title": "30.1 kΩ 贴片电阻",
+    "spec": "0805 · 30.1 kΩ · 0.1%",
+    "qty": "10 颗",
+    "shape": "res",
+    "group": "分值电阻",
+    "feature": "各通道第一级反馈。矩形本体两端金属化，同封装外形相同。",
+    "check": "核对独立袋签的单位与数值，断电、离板抽测；外壳可能无清晰字码。",
+    "source": "order",
+    "model": "models/r301k.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "r100k",
+    "title": "100 kΩ 贴片电阻",
+    "spec": "0805 · 100 kΩ · 0.1%",
+    "qty": "20 颗",
+    "shape": "res",
+    "group": "分值电阻",
+    "feature": "测输入阻抗的夹具或练习。矩形本体两端金属化，同封装外形相同。",
+    "check": "核对独立袋签的单位与数值，断电、离板抽测；外壳可能无清晰字码。",
+    "source": "order",
+    "model": "models/r100k.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "r120k",
+    "title": "120 kΩ 贴片电阻",
+    "spec": "0805 · 120 kΩ · 0.1%",
+    "qty": "20 颗",
+    "shape": "res",
+    "group": "分值电阻",
+    "feature": "每路输入端串联。矩形本体两端金属化，同封装外形相同。",
+    "check": "核对独立袋签的单位与数值，断电、离板抽测；外壳可能无清晰字码。",
+    "source": "order",
+    "model": "models/r120k.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "c15",
+    "title": "1.5 pF 贴片电容",
+    "spec": "0805 · 1.5 pF",
+    "qty": "50 颗",
+    "shape": "cap",
+    "group": "分值电容",
+    "feature": "反馈补偿备选。两端有金属帽，陶瓷贴片的外观不足以判断容量。",
+    "check": "读原袋值、倍率和耐压，按袋分盘。pF 小件保持带料，不用普通万用表读数认值。",
+    "source": "order",
+    "model": "models/c15.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "c22",
+    "title": "2.2 pF 贴片电容",
+    "spec": "0805 · 2.2 pF",
+    "qty": "10 颗",
+    "shape": "cap",
+    "group": "分值电容",
+    "feature": "两路反馈的基线值。两端有金属帽，陶瓷贴片的外观不足以判断容量。",
+    "check": "读原袋值、倍率和耐压，按袋分盘。pF 小件保持带料，不用普通万用表读数认值。",
+    "source": "order",
+    "model": "models/c22.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "c33",
+    "title": "3.3 pF 贴片电容",
+    "spec": "0805 · 3.3 pF",
+    "qty": "10 颗",
+    "shape": "cap",
+    "group": "分值电容",
+    "feature": "反馈补偿备选。两端有金属帽，陶瓷贴片的外观不足以判断容量。",
+    "check": "读原袋值、倍率和耐压，按袋分盘。pF 小件保持带料，不用普通万用表读数认值。",
+    "source": "order",
+    "model": "models/c33.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "c47",
+    "title": "4.7 pF 贴片电容",
+    "spec": "0805 · 4.7 pF",
+    "qty": "10 颗",
+    "shape": "cap",
+    "group": "分值电容",
+    "feature": "反馈补偿备选。两端有金属帽，陶瓷贴片的外观不足以判断容量。",
+    "check": "读原袋值、倍率和耐压，按袋分盘。pF 小件保持带料，不用普通万用表读数认值。",
+    "source": "order",
+    "model": "models/c47.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "c470",
+    "title": "47 pF 贴片电容",
+    "spec": "0805 · 47 pF",
+    "qty": "20 颗",
+    "shape": "cap",
+    "group": "分值电容",
+    "feature": "各路 ADC 端对地。两端有金属帽，陶瓷贴片的外观不足以判断容量。",
+    "check": "读原袋值、倍率和耐压，按袋分盘。pF 小件保持带料，不用普通万用表读数认值。",
+    "source": "order",
+    "model": "models/c470.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "c100n",
+    "title": "100 nF 贴片电容",
+    "spec": "0805 · 100 nF",
+    "qty": "20 颗",
+    "shape": "cap",
+    "group": "分值电容",
+    "feature": "三颗运放及两个基准的去耦。两端有金属帽，陶瓷贴片的外观不足以判断容量。",
+    "check": "读原袋值、倍率和耐压，按袋分盘。pF 小件保持带料，不用普通万用表读数认值。",
+    "source": "order",
+    "model": "models/c100n.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "c10u",
+    "title": "10 µF · 16 V 贴片电容",
+    "spec": "0805 · 10 µF · 16 V",
+    "qty": "20 颗",
+    "shape": "cap",
+    "group": "分值电容",
+    "feature": "电源入口储能。两端有金属帽，陶瓷贴片的外观不足以判断容量。",
+    "check": "读原袋值、倍率和耐压，按袋分盘。pF 小件保持带料，不用普通万用表读数认值。",
+    "source": "order",
+    "model": "models/c10u.glb",
+    "hotspots": [
+      {
+        "text": "金属端帽",
+        "point": [
+          -6.9,
+          0,
+          3
+        ],
+        "side": "any"
+      },
+      {
+        "text": "0805 本体；数值看包签",
+        "point": [
+          0,
+          0,
+          3.1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "bncjack",
+    "title": "面板 BNC 母座",
+    "spec": "BNC-50KY · 订单标 6 mm",
+    "qty": "8 个",
+    "shape": "bncjack",
+    "group": "端口与线材",
+    "feature": "圆形卡口、金属壳、中心触点和面板螺母。",
+    "check": "断电区分中心和外壳；实量螺纹套外径再开盒孔。",
+    "source": "order",
+    "model": "models/bncjack.glb",
+    "hotspots": [
+      {
+        "text": "中心信号",
+        "point": [
+          0,
+          0,
+          10.6
+        ],
+        "side": "any"
+      },
+      {
+        "text": "外壳卡钉",
+        "point": [
+          4,
+          0,
+          8.8
+        ],
+        "side": "any"
+      },
+      {
+        "text": "安装螺母",
+        "point": [
+          4.5,
+          1,
+          -1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "bnct",
+    "title": "BNC 三通",
+    "spec": "HL2-BNC-KJK",
+    "qty": "2 只",
+    "shape": "bnct",
+    "group": "端口与线材",
+    "feature": "T 形，一端公接头和两端母接口共用一个中心信号。",
+    "check": "用三通把同一输入送到作品与参考仪器，先认公母和高阻设置。",
+    "source": "order",
+    "model": "models/bnct.glb",
+    "hotspots": [
+      {
+        "text": "公接头",
+        "point": [
+          0,
+          -12,
+          0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "母接口",
+        "point": [
+          12,
+          0,
+          0
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "rg58",
+    "title": "台面同轴线",
+    "spec": "RG58 · BNC 公对公 · 1 m",
+    "qty": "4 条",
+    "shape": "rg58",
+    "group": "端口与线材",
+    "feature": "两头都有卡环和中心针，黑色线身为同轴。",
+    "check": "脱开设备，中心到中心、壳到壳应通；中心到外壳应绝缘。50 Ω 指线缆特性阻抗。",
+    "source": "order",
+    "model": "models/rg58.glb",
+    "hotspots": [
+      {
+        "text": "接头 A",
+        "point": [
+          -28.979274549469277,
+          11.314910710639358,
+          1.0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "接头 B",
+        "point": [
+          27.911524908119365,
+          12.31481773901061,
+          1.0
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "sma",
+    "title": "盒内屏蔽线原料",
+    "spec": "SMA-K 转 SMA-J · 1 m",
+    "qty": "1 根",
+    "shape": "sma",
+    "group": "端口与线材",
+    "feature": "细线两端是螺纹 SMA，中心芯外有绝缘与编织层。",
+    "check": "按实际外皮标识核是否 RG174，记录后再裁；分清中心与屏蔽，保留回流。",
+    "source": "order",
+    "model": "models/sma.glb",
+    "hotspots": [
+      {
+        "text": "接头 A",
+        "point": [
+          -28.979274549469277,
+          11.314910710639358,
+          1.0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "接头 B",
+        "point": [
+          27.911524908119365,
+          12.31481773901061,
+          1.0
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "usb",
+    "title": "下载数据线",
+    "spec": "USB-A 转 Micro-B · 四芯 · 0.5 m",
+    "qty": "2 根",
+    "shape": "usb",
+    "group": "端口与线材",
+    "feature": "一个大矩形 USB-A，一个薄 Micro-B。",
+    "check": "电脑能枚举 ST-LINK 才能证明数据路径可用；有供电灯只说明有电。",
+    "source": "order",
+    "model": "models/usb.glb",
+    "hotspots": [
+      {
+        "text": "USB-A 大头",
+        "point": [
+          -19,
+          13,
+          1
+        ],
+        "side": "any"
+      },
+      {
+        "text": "Micro-B 小头",
+        "point": [
+          18,
+          10,
+          1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "charger",
+    "title": "独立电源头",
+    "spec": "realme VC56HBCH · 5 V",
+    "qty": "自备 1 个",
+    "shape": "charger",
+    "group": "供电与机械",
+    "feature": "带交流插脚的封闭电源头与 USB 输出。",
+    "check": "读铭牌的标准 5 V 档；断电换 JP2 至 CHGR，按项目经 CN1 供电。不开电源头外壳。",
+    "source": "order",
+    "model": "models/charger.glb",
+    "hotspots": [
+      {
+        "text": "USB 输出",
+        "point": [
+          0,
+          -16,
+          0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "封闭电源头 / 铭牌",
+        "point": [
+          4,
+          0,
+          7.5
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "male",
+    "title": "公排针",
+    "spec": "2.54 mm",
+    "qty": "5 条",
+    "shape": "male",
+    "group": "线束",
+    "feature": "黑色固定条两侧伸出金属针。",
+    "check": "断电对上两个实际端点，分别贴清节点名称；颜色和订单长度仅辅助清点。",
+    "source": "order",
+    "model": "models/male.glb",
+    "hotspots": [
+      {
+        "text": "外露针",
+        "point": [
+          -6.35,
+          0,
+          7
+        ],
+        "side": "any"
+      },
+      {
+        "text": "可焊脚",
+        "point": [
+          8.89,
+          0,
+          -2.5
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "female",
+    "title": "母排座",
+    "spec": "2.54 mm",
+    "qty": "2 条",
+    "shape": "female",
+    "group": "线束",
+    "feature": "一侧是深插孔，另一侧是可焊金属脚。",
+    "check": "断电对上两个实际端点，分别贴清节点名称；颜色和订单长度仅辅助清点。",
+    "source": "order",
+    "model": "models/female.glb",
+    "hotspots": [
+      {
+        "text": "插孔",
+        "point": [
+          -6.35,
+          0,
+          7
+        ],
+        "side": "any"
+      },
+      {
+        "text": "可焊脚",
+        "point": [
+          8.89,
+          0,
+          -2.5
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "dupR",
+    "title": "红色公对母跳线",
+    "spec": "20 cm",
+    "qty": "15 根",
+    "shape": "dupR",
+    "group": "线束",
+    "feature": "两头分别为伸出针和插孔，端子可套标签。",
+    "check": "断电对上两个实际端点，分别贴清节点名称；颜色和订单长度仅辅助清点。",
+    "source": "order",
+    "model": "models/dupR.glb",
+    "hotspots": [
+      {
+        "text": "公针",
+        "point": [
+          -24,
+          15,
+          0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "母端孔",
+        "point": [
+          21,
+          10.4,
+          0
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "dupB",
+    "title": "黑色公对母跳线",
+    "spec": "20 cm",
+    "qty": "15 根",
+    "shape": "dupB",
+    "group": "线束",
+    "feature": "一端公一端母，与同长度红线靠两端标签区分。",
+    "check": "断电对上两个实际端点，分别贴清节点名称；颜色和订单长度仅辅助清点。",
+    "source": "order",
+    "model": "models/dupB.glb",
+    "hotspots": [
+      {
+        "text": "公针",
+        "point": [
+          -24,
+          15,
+          0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "母端孔",
+        "point": [
+          21,
+          10.4,
+          0
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "wireR",
+    "title": "红色连接线",
+    "spec": "24 AWG",
+    "qty": "5 m",
+    "shape": "wireR",
+    "group": "线束",
+    "feature": "红绝缘多股线，剪切后需剥极短一段。",
+    "check": "断电对上两个实际端点，分别贴清节点名称；颜色和订单长度仅辅助清点。",
+    "source": "order",
+    "model": "models/wireR.glb",
+    "hotspots": [
+      {
+        "text": "剥开后的多股芯",
+        "point": [
+          -27,
+          11.5,
+          0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "绝缘皮",
+        "point": [
+          2,
+          -6,
+          0
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "wireB",
+    "title": "黑色连接线",
+    "spec": "24 AWG",
+    "qty": "5 m",
+    "shape": "wireB",
+    "group": "线束",
+    "feature": "黑绝缘多股线，常用于回流，仍需查节点。",
+    "check": "断电对上两个实际端点，分别贴清节点名称；颜色和订单长度仅辅助清点。",
+    "source": "order",
+    "model": "models/wireB.glb",
+    "hotspots": [
+      {
+        "text": "剥开后的多股芯",
+        "point": [
+          -27,
+          11.5,
+          0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "绝缘皮",
+        "point": [
+          2,
+          -6,
+          0
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "case",
+    "title": "ABS 仪表盒",
+    "spec": "F 型 · 200×120×75 mm",
+    "qty": "2 个",
+    "shape": "case",
+    "group": "供电与机械",
+    "feature": "分开的外壳与可拆盖；内壁、螺柱和边缘占用空间。",
+    "check": "练习盒先放纸样、试孔。实物插头、螺母、线束有空间再加工参赛盒。",
+    "source": "order",
+    "model": "models/case.glb",
+    "hotspots": [
+      {
+        "text": "试装盒体",
+        "point": [
+          0,
+          -10.5,
+          5
+        ],
+        "side": "any"
+      },
+      {
+        "text": "盖板",
+        "point": [
+          0,
+          19,
+          9.7
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "screw",
+    "title": "机螺丝",
+    "spec": "M2 / M2.5 / M3",
+    "qty": "套装",
+    "shape": "screw",
+    "group": "工具与装配",
+    "feature": "有头、有螺纹，M 数字是标称直径。推荐视角从左到右是 M2、M2.5、M3，三者标称螺纹直径按 2∶2.5∶3 比例画出。长度仅作外形示意。",
+    "check": "先量直径再试配同规格的螺母。",
+    "source": "order",
+    "model": "models/screw.glb",
+    "hotspots": [
+      {
+        "text": "M2 · 标称螺纹直径 2 mm",
+        "point": [
+          -7.5,
+          0,
+          3.54
+        ],
+        "side": "any"
+      },
+      {
+        "text": "M2.5 · 标称螺纹直径 2.5 mm",
+        "point": [
+          0,
+          0,
+          3.54
+        ],
+        "side": "any"
+      },
+      {
+        "text": "M3 · 标称螺纹直径 3 mm",
+        "point": [
+          7.5,
+          0,
+          3.54
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      0,
+      0.65
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "nut",
+    "title": "六角螺母",
+    "spec": "M2 / M2.5 / M3",
+    "qty": "套装",
+    "shape": "nut",
+    "group": "工具与装配",
+    "feature": "六角外壁，通孔带内螺纹。推荐视角从左到右是 M2、M2.5、M3，三者标称螺纹直径按 2∶2.5∶3 比例画出。长度仅作外形示意。",
+    "check": "沿配套螺钉旋入少量，遇阻退回。",
+    "source": "order",
+    "model": "models/nut.glb",
+    "hotspots": [
+      {
+        "text": "M2 · 标称螺纹直径 2 mm",
+        "point": [
+          -7.5,
+          0,
+          1.01
+        ],
+        "side": "any"
+      },
+      {
+        "text": "M2.5 · 标称螺纹直径 2.5 mm",
+        "point": [
+          0,
+          0,
+          1.01
+        ],
+        "side": "any"
+      },
+      {
+        "text": "M3 · 标称螺纹直径 3 mm",
+        "point": [
+          7.5,
+          0,
+          1.01
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      0,
+      0.95
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "standoff",
+    "title": "隔离螺柱",
+    "spec": "M2 / M2.5 / M3",
+    "qty": "套装",
+    "shape": "standoff",
+    "group": "工具与装配",
+    "feature": "较长的柱体，垫高电路板。推荐视角从左到右是 M2、M2.5、M3，三者标称螺纹直径按 2∶2.5∶3 比例画出。长度仅作外形示意。",
+    "check": "叠放实物试盖，不让焊点顶到底壳。",
+    "source": "order",
+    "model": "models/standoff.glb",
+    "hotspots": [
+      {
+        "text": "M2 · 标称螺纹直径 2 mm",
+        "point": [
+          -7.5,
+          0,
+          3.46
+        ],
+        "side": "any"
+      },
+      {
+        "text": "M2.5 · 标称螺纹直径 2.5 mm",
+        "point": [
+          0,
+          0,
+          3.46
+        ],
+        "side": "any"
+      },
+      {
+        "text": "M3 · 标称螺纹直径 3 mm",
+        "point": [
+          7.5,
+          0,
+          3.46
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      0,
+      0.65
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "washer",
+    "title": "尼龙平垫片",
+    "spec": "M3",
+    "qty": "16 片",
+    "shape": "washer",
+    "group": "工具与装配",
+    "feature": "薄、平、带中心孔。",
+    "check": "按螺丝直径和板孔选，不将平垫片当螺母。",
+    "source": "order",
+    "model": "models/washer.glb",
+    "hotspots": [
+      {
+        "text": "中心孔",
+        "point": [
+          1.8,
+          0,
+          0.5
+        ],
+        "side": "any"
+      },
+      {
+        "text": "平垫",
+        "point": [
+          6.7,
+          0,
+          0
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "foot",
+    "title": "防滑脚垫",
+    "spec": "黑色自粘脚垫",
+    "qty": "8 枚",
+    "shape": "foot",
+    "group": "工具与装配",
+    "feature": "一面防滑、一面带离型层。",
+    "check": "盒底四角贴，先标方向。",
+    "source": "order",
+    "model": "models/foot.glb",
+    "hotspots": [
+      {
+        "text": "贴胶面",
+        "point": [
+          0,
+          0,
+          -0.45
+        ],
+        "side": "bottom"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "tie",
+    "title": "尼龙扎带",
+    "spec": "带锁头",
+    "qty": "自备",
+    "shape": "tie",
+    "group": "工具与装配",
+    "feature": "扁长带穿回小锁头，带面有齿。",
+    "check": "束线后留应力余量，检查不会压着热件或顶尖。",
+    "source": "order",
+    "model": "models/tie.glb",
+    "hotspots": [
+      {
+        "text": "方锁头",
+        "point": [
+          0,
+          14.5,
+          1.5
+        ],
+        "side": "any"
+      },
+      {
+        "text": "有齿带面",
+        "point": [
+          0,
+          -7,
+          0.45
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.13,
+      1.16
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "heat",
+    "title": "热缩管",
+    "spec": "多规格套装",
+    "qty": "已购套装",
+    "shape": "heat",
+    "group": "工具与装配",
+    "feature": "空心绝缘套管，未加热时能套入接头。",
+    "check": "先选内径，线束完工后检查裸露位置。",
+    "source": "order",
+    "model": "models/heat.glb",
+    "hotspots": [
+      {
+        "text": "管内空心",
+        "point": [
+          0,
+          -10,
+          0
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "tape",
+    "title": "美纹胶带",
+    "spec": "纸质标签带",
+    "qty": "已购套装",
+    "shape": "tape",
+    "group": "工具与装配",
+    "feature": "卷状纸带，可写字作临时标签。",
+    "check": "两端同号，标签不能遮挡接点。",
+    "source": "order",
+    "model": "models/tape.glb",
+    "hotspots": [
+      {
+        "text": "可书写纸带",
+        "point": [
+          12,
+          1,
+          1.2
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "hook",
+    "title": "双钩测试线",
+    "spec": "AMASS 双钩",
+    "qty": "已购套装",
+    "shape": "hook",
+    "group": "工具与装配",
+    "feature": "压动套筒时小钩伸出，松手钩住测点。",
+    "check": "断电夹住，检查夹点只接到目标焊盘。",
+    "source": "order",
+    "model": "models/hook.glb",
+    "hotspots": [
+      {
+        "text": "钩头",
+        "point": [
+          -4,
+          10,
+          0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "绝缘手柄",
+        "point": [
+          4,
+          0,
+          1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "solder",
+    "title": "焊锡丝",
+    "spec": "0.5 mm",
+    "qty": "已购套装",
+    "shape": "solder",
+    "group": "工具与装配",
+    "feature": "绕盘细金属丝，用于焊接。",
+    "check": "按包签核线径，焊后观察是否跨到相邻焊盘。",
+    "source": "order",
+    "model": "models/solder.glb",
+    "hotspots": [
+      {
+        "text": "圆丝",
+        "point": [
+          16,
+          -5,
+          1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "flux",
+    "title": "无铅助焊膏",
+    "spec": "按订单套装",
+    "qty": "已购套装",
+    "shape": "flux",
+    "group": "工具与装配",
+    "feature": "盒或管装焊接辅料，容器以实物为准。",
+    "check": "认助焊剂标签，与焊锡和吸锡材料分别收纳。",
+    "source": "order",
+    "model": "models/flux.glb",
+    "hotspots": [
+      {
+        "text": "按原容器标签分类",
+        "point": [
+          0,
+          0,
+          6.9
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "braid",
+    "title": "吸锡带",
+    "spec": "铜编织带",
+    "qty": "已购套装",
+    "shape": "braid",
+    "group": "工具与装配",
+    "feature": "扁平铜编带，可吸走多余熔锡。",
+    "check": "和圆形焊锡丝分开，吸过锡的局部会变硬。",
+    "source": "order",
+    "model": "models/braid.glb",
+    "hotspots": [
+      {
+        "text": "扁平编织铜带",
+        "point": [
+          16,
+          -5,
+          1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "tweezer",
+    "title": "陶瓷镊子",
+    "spec": "绝缘尖头",
+    "qty": "已购套装",
+    "shape": "tweezer",
+    "group": "工具与装配",
+    "feature": "两支镊臂与浅色细尖，夹持小贴片。",
+    "check": "断电取料，轻夹两侧，避免小件弹走。",
+    "source": "order",
+    "model": "models/tweezer.glb",
+    "hotspots": [
+      {
+        "text": "陶瓷尖端",
+        "point": [
+          0,
+          14,
+          0
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.13,
+      1.16
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "generator",
+    "title": "函数信号源",
+    "spec": "参考 SDG1062X，台面实机待核",
+    "qty": "台架 / 按需",
+    "shape": "generator",
+    "group": "台架与仪器",
+    "feature": "屏幕旁有波形设置区和输出同轴口。",
+    "check": "找 CH1 OUTPUT，确认输出开关状态，再读负载显示；别误接同步输出。",
+    "source": "gen",
+    "model": "models/generator.glb",
+    "hotspots": [
+      {
+        "text": "输出 CH1",
+        "point": [
+          7.280000000000001,
+          -14.5,
+          -7
+        ],
+        "side": "any"
+      },
+      {
+        "text": "读屏 / 查实际面板",
+        "point": [
+          -7.280000000000001,
+          -13.1,
+          2
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "SIGLENT SDG1000X 系列资料",
+      "https://siglentna.com/waveform-generators/sdg1000x-series-functionarbitrary-waveform-generators/"
+    ]
+  },
+  {
+    "id": "scope",
+    "title": "参考示波器",
+    "spec": "参考 SDS5054X，台面实机待核",
+    "qty": "台架 / 按需",
+    "shape": "scope",
+    "group": "台架与仪器",
+    "feature": "前面板有波形屏和多个输入卡口。",
+    "check": "先核 CH1、输入阻抗、探头倍率和垂直刻度；面板示意省略其他接口。",
+    "source": "scope",
+    "model": "models/scope.glb",
+    "hotspots": [
+      {
+        "text": "输入 CH1",
+        "point": [
+          -18.2,
+          -14.5,
+          -7
+        ],
+        "side": "any"
+      },
+      {
+        "text": "读屏 / 查实际面板",
+        "point": [
+          -7.280000000000001,
+          -13.1,
+          2
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "SIGLENT SDS5000X 系列资料",
+      "https://siglentna.com/digital-oscilloscopes/sds5000x/"
+    ]
+  },
+  {
+    "id": "supply",
+    "title": "低压限流电源",
+    "spec": "实验室借用",
+    "qty": "台架 / 按需",
+    "shape": "supply",
+    "group": "台架与仪器",
+    "feature": "有电压和电流设置及正负端。",
+    "check": "认 CV/CC、输出开关与极性；上板电流上限按项目台卡设。",
+    "source": "order",
+    "model": "models/supply.glb",
+    "hotspots": [
+      {
+        "text": "正 / 负输出",
+        "point": [
+          5,
+          -15.0,
+          -8
+        ],
+        "side": "any"
+      },
+      {
+        "text": "电压 / 限流设定",
+        "point": [
+          10,
+          -14.0,
+          9
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "meter",
+    "title": "数字万用表",
+    "spec": "实验室借用",
+    "qty": "台架 / 按需",
+    "shape": "meter",
+    "group": "台架与仪器",
+    "feature": "显示窗、旋转档位与表笔插孔。",
+    "check": "先查黑笔 COM、红笔 VΩ，断电查通断；测电压用直流电压档。",
+    "source": "order",
+    "model": "models/meter.glb",
+    "hotspots": [
+      {
+        "text": "档位旋钮",
+        "point": [
+          0,
+          -2,
+          4.5
+        ],
+        "side": "any"
+      },
+      {
+        "text": "笔插孔",
+        "point": [
+          0,
+          -11,
+          3
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.13,
+      1.16
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "probes",
+    "title": "表笔与示波器探头",
+    "spec": "随台位核实",
+    "qty": "台架 / 按需",
+    "shape": "probes",
+    "group": "台架与仪器",
+    "feature": "表笔有尖端；示波器探头另有地夹及倍率标志。",
+    "check": "示波器探头和面板倍率对应；未核清两设备的地之前保持源输出关闭。",
+    "source": "order",
+    "model": "models/probes.glb",
+    "hotspots": [
+      {
+        "text": "金属笔尖",
+        "point": [
+          -4,
+          10,
+          0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "绝缘手柄",
+        "point": [
+          4,
+          0,
+          1
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "iron",
+    "title": "恒温焊台",
+    "spec": "实验室借用",
+    "qty": "台架 / 按需",
+    "shape": "iron",
+    "group": "台架与仪器",
+    "feature": "焊笔有细烙铁头，与控制座相连。",
+    "check": "辨笔头、隔热手柄和支架；由操作员使用。",
+    "source": "order",
+    "model": "models/iron.glb",
+    "hotspots": [
+      {
+        "text": "烙铁头",
+        "point": [
+          11.4,
+          -13,
+          0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "控温底座",
+        "point": [
+          -6,
+          0,
+          4
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "air",
+    "title": "热风枪",
+    "spec": "按现场设备实际可用",
+    "qty": "台架 / 按需",
+    "shape": "air",
+    "group": "台架与仪器",
+    "feature": "圆形送风口，热风头比烙铁头大。",
+    "check": "检查桌面和邻近小件，温度与气流由操作员按工艺调整。",
+    "source": "order",
+    "model": "models/air.glb",
+    "hotspots": [
+      {
+        "text": "送风喷口",
+        "point": [
+          0,
+          14,
+          1
+        ],
+        "side": "any"
+      },
+      {
+        "text": "隔热手柄",
+        "point": [
+          0,
+          -2,
+          -9
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "drill",
+    "title": "开孔工具",
+    "spec": "按台位可用工具选",
+    "qty": "台架 / 按需",
+    "shape": "drill",
+    "group": "台架与仪器",
+    "feature": "钻夹头夹着钻头，孔径用实际安装件决定。",
+    "check": "标出孔中心并检查背后空间；盒体与电路板分开，去屑后装机。",
+    "source": "order",
+    "model": "models/drill.glb",
+    "hotspots": [
+      {
+        "text": "钻头",
+        "point": [
+          0,
+          15,
+          4
+        ],
+        "side": "any"
+      },
+      {
+        "text": "夹头",
+        "point": [
+          0,
+          8,
+          4
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "caliper",
+    "title": "卡尺或尺寸尺",
+    "spec": "按台位可用工具选",
+    "qty": "台架 / 按需",
+    "shape": "caliper",
+    "group": "台架与仪器",
+    "feature": "外测量爪可夹住圆柱，尺面用于读尺寸。",
+    "check": "闭合查零，再量 BNC 螺纹外径和盒板厚。",
+    "source": "order",
+    "model": "models/caliper.glb",
+    "hotspots": [
+      {
+        "text": "外测量爪",
+        "point": [
+          -8,
+          -8,
+          0
+        ],
+        "side": "any"
+      },
+      {
+        "text": "滑尺读数",
+        "point": [
+          -2,
+          0,
+          1.5
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.13,
+      1.16
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  },
+  {
+    "id": "cutter",
+    "title": "剪线/剥线工具",
+    "spec": "按台位可用工具选",
+    "qty": "台架 / 按需",
+    "shape": "cutter",
+    "group": "台架与仪器",
+    "feature": "两柄配切刃或剥线口。",
+    "check": "拿练习线确认切口，检查芯线没有被剪去大半。",
+    "source": "order",
+    "model": "models/cutter.glb",
+    "hotspots": [
+      {
+        "text": "刃口",
+        "point": [
+          0,
+          8,
+          1
+        ],
+        "side": "any"
+      },
+      {
+        "text": "握柄",
+        "point": [
+          3,
+          -9,
+          0
+        ],
+        "side": "any"
+      }
+    ],
+    "view": [
+      -0.48,
+      0.59
+    ],
+    "reference": [
+      "项目实际物料与分配、到货包签与购入规格",
+      ""
+    ]
+  }
+]

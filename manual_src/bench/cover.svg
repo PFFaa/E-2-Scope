@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="350" viewBox="0 0 650 350" font-family="Microsoft YaHei,sans-serif">
+<rect width="650" height="350" fill="#eff4ed"/><g stroke="#d3e2d9" fill="none" stroke-width="1"><path d="M0 240L430 20M0 290L500 34M44 320L599 36M135 337L650 72M215 349L650 126M300 350L650 172M0 119L495 350M0 77L587 350M26 47L650 338M130 48L650 290M229 41L650 237"/></g>
+<g stroke="#24464b" stroke-linejoin="round" stroke-width="2.3">
+<path d="M84 147L327 58L535 122L285 225Z" fill="#d2e0d5"/><path d="M84 147L285 225L285 283L84 202Z" fill="#9fb7a9"/><path d="M285 225L535 122L535 183L285 283Z" fill="#607d73"/>
+<path d="M155 146L291 94L390 124L251 182Z" fill="#1e393d"/><path d="M167 145L293 99L374 124L248 175Z" fill="#112e39"/>
+<path d="M180 144l10 -6l8 3l10 0l8 -12l9 -2l8 8l9 0l8 -13l9 -4l10 9l10 -1l7 -11l11 -5l9 6l9 -1l10 -8l8 -2" fill="none" stroke="#72dfd2" stroke-width="3"/>
+<ellipse cx="334" cy="173" rx="15" ry="8" fill="#a84930"/><ellipse cx="376" cy="155" rx="15" ry="8" fill="#253c43"/>
+<g fill="#c9d3cb"><ellipse cx="346" cy="235" rx="14" ry="19"/><ellipse cx="349" cy="235" rx="7" ry="11" fill="#476068"/><ellipse cx="435" cy="198" rx="14" ry="19"/><ellipse cx="438" cy="198" rx="7" ry="11" fill="#476068"/></g>
+<g stroke="#35605d" stroke-width="1.7" fill="none"><path d="M188 118L117 68H39"/><path d="M380 153L456 79H589"/><path d="M438 218L510 242H605"/></g>
+</g><g fill="#24484c" font-size="18" font-weight="700"><text x="39" y="58">彩屏 · 看波形</text><text x="447" y="69">HOLD / VIEW</text><text x="482" y="266">两个信号输入</text></g><text x="32" y="324" fill="#4c6968" font-size="14">整机外观示意　·　开孔位置按实物试装页确定</text></svg>

@@ -1,0 +1,633 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-2-Scope · 实验项目书</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#173338;background:#f3f4ee;font:16px/1.7 'Microsoft YaHei UI','PingFang SC',sans-serif}a{color:#086d63;font-weight:600}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b77112;outline-offset:3px}.mast{background:#10393b;color:white;padding:22px max(5%,calc((100vw - 1060px)/2)) 25px}.mast small{font:600 13px/2 Consolas,monospace;letter-spacing:.09em;color:#f4c767}.mast h1{font-size:clamp(27px,4vw,45px);line-height:1.18;margin:7px 0}.mast p{margin:9px 0 0;color:#c9e0dc}.wrap{max-width:1100px;margin:auto;padding:18px 20px 65px}nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;align-items:center}nav a,button,summary{cursor:pointer}nav a,.print{border:1px solid #bdd0c8;border-radius:6px;padding:5px 12px;background:#fff;font-size:14px;text-decoration:none;color:#234b46}nav a[aria-current=page]{background:#15594e;border-color:#15594e;color:white}.print{margin-left:auto}section{background:#fff;border:1px solid #d8e1d9;padding:clamp(14px,3.4vw,36px);border-radius:12px;margin-bottom:15px}section>header{border-bottom:2px solid #b6d4c9;padding-bottom:12px;margin-bottom:18px}section>header p{margin:0;font-weight:600;color:#3b5954;font-size:14px}h2,h3,h4{line-height:1.4;color:#143f3f}section>header h2{margin:5px 0 0;font-size:clamp(24px,3vw,34px)}h3{margin-top:27px}h2{font-size:22px}li{margin:4px 0}.table-scroll{overflow-x:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0 20px}th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #cedcd5}th{background:#e4eee7;color:#234b43}pre{background:#eef3ef;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}code{font: .94em/1.55 Consolas,'Microsoft YaHei',monospace}figure{margin:12px 0;background:#f8faf6;border-radius:8px}svg{display:block;width:100%;max-height:185px}.borrow,.missing{padding:10px 14px;border-radius:6px}.borrow{background:#e6f2ed;border-left:4px solid #267c69}.missing{background:#fff3d5;border-left:4px solid #ba761f}.table-scroll{border-radius:6px}.cards{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.cards a{border-left:4px solid #2c8978;background:#eef5ef;flex:1 1 220px;padding:12px 16px;text-decoration:none}.cards a strong,.cards a span{display:block}.cards a span{font-size:14px;font-weight:400;color:#45665e}details{padding:10px 13px;background:#f4f7f1;border-radius:6px;margin:9px 0}summary{font-weight:700}button.copy{border:1px solid #95ada4;background:white;color:#21564c;border-radius:5px;padding:6px 10px}strong{color:#214e46}footer{padding:12px 0;color:#4e635c}footer a{margin-right:16px}@media(max-width:650px){.wrap{padding:12px 8px 30px}.mast{padding:17px 16px}section{border-radius:8px}th,td{padding:6px 5px;font-size:13px}nav a{padding:4px 8px}.print{margin-left:0}}@media print{body{background:white;color:black;font-size:10pt}.mast{background:white;color:black;padding:0}.mast small,.mast p,nav,footer,button{display:none}.wrap{max-width:none;margin:0;padding:0}section{border:0;padding:0}section[hidden]{display:none}tr,figure{break-inside:avoid}table{font-size:9pt}a{text-decoration:none;color:black}pre{white-space:pre-wrap}}</style><body><div class="mast"><small>E-2-SCOPE / 上海海事大学</small><h1>双通道示波器 · 实验项目书</h1><p>首次测量、制作与接线、固件下载和全题验收</p></div><div class="wrap"><nav aria-label="操作章节"><a href="#first">首次到台</a><a href="#assembly">制作接线</a><a href="#flash">编译烧录</a><a href="#bringup">联调校准</a><a href="#bench">全题测试</a><a href="#code">代码解读</a><a href="#tools">副控与交接</a><button class="print">打印当前卡</button></nav><main><section id="first" aria-labelledby="first-h"><header><p>用台式仪器取得第一组真实读数</p><h2 id="first-h">首次实验 · 预计采购件全部未到</h2></header><p class="borrow"><strong>先借齐三件</strong>　信号发生器、参考示波器、BNC 公对公线一根。</p><figure><svg viewBox="0 0 760 185" role="img" aria-labelledby="ref-wiring"><title id="ref-wiring">发生器 CH1 OUT 经实验室 BNC 直连线接到参考示波器 CH1 IN</title>
+    <rect x="18" y="25" width="238" height="123" rx="10" fill="#edf4f2" stroke="#49726d" stroke-width="2"/><rect x="504" y="25" width="238" height="123" rx="10" fill="#edf4f2" stroke="#49726d" stroke-width="2"/>
+    <g font-family="Microsoft YaHei, sans-serif" fill="#142d2f" font-size="20" font-weight="600"><text x="36" y="55">信号发生器</text><text x="526" y="55">参考示波器</text></g>
+    <g fill="none" stroke="#087f71" stroke-width="3"><path d="M36 97h14V77h25v20h25V77h25v20h15"/><path d="M604 97h13V77h22v20h22V77h22v20h15"/></g>
+    <g fill="#fff" stroke="#274949" stroke-width="3"><circle cx="218" cy="98" r="12"/><circle cx="542" cy="98" r="12"/></g>
+    <g fill="none" stroke="#617b77" stroke-width="1.5"><circle cx="218" cy="98" r="16"/><circle cx="542" cy="98" r="16"/></g><path d="M218 98H542" fill="none" stroke="#315857" stroke-width="7"/><path d="M218 98H542" stroke="#f1bf58" stroke-width="2"/>
+    <g font-family="Microsoft YaHei, sans-serif" text-anchor="middle" fill="#244143" font-size="16"><text x="380" y="82">实验室 BNC 公对公线</text><text x="210" y="132">CH1 OUT</text><text x="550" y="132">CH1 IN</text><text x="380" y="174">芯线传信号，外层是两端共同的地</text></g></svg></figure><p class="missing"><strong>缺线或缺仪器</strong>　只认端口、预演面板，记录缺件，实读栏填「未测」。</p><p><strong>有线就开始。</strong> A 先关发生器输出。确认图上两端后接线，B 核示波器输入设置，C 准备记录。</p>
+
+<p><a href="../experiments/首次实验台卡.pdf">下载可手写的双面台卡（PDF）</a></p>
+<h2>到台前与接线</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>找什么</th>
+<th>看到什么才能继续</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验室信号发生器、参考示波器</td>
+<td>优先 SDG1062X 和 SDS5054X，记录现场实际型号</td>
+</tr>
+<tr>
+<td>实验室一根 BNC 公对公直连线</td>
+<td>两头都能扣入 CH1。缺线、缺仪器或台位不可用时，只认端口、练菜单、记缺项。读数栏填「未测」</td>
+</tr>
+<tr>
+<td>保存手段</td>
+<td>能在仪器保存截图，或可用手机拍清型号、刻度、读数。每组起一个不会覆盖的文件名</td>
+</tr>
+</tbody>
+</table></div>
+
+<ol>
+<li>A 先关发生器 CH1 输出。将线两端插到底、旋转卡紧。拍摄两端及通道号。</li>
+<li>A 将发生器 CH1 的负载显示设为 <strong>Hi-Z（接高阻负载）</strong>。B 在示波器打开 CH1，输入选 <strong>1 MΩ（高阻）、DC（保留直流）</strong>。直接同轴连接时倍率选 <strong>1×</strong>。如果借到的是探头，先把物理倍率与仪器菜单设成完全一致，并记下接法。</li>
+<li>B 选 CH1 上升沿触发，触发电平设在波形中心附近。C 打开下面的空表，先写仪器型号、通道、接法、端接和操作者，再开输出。</li>
+</ol>
+<h2>台卡 A｜方波</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>看哪里</th>
+<th>预期和首查项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发生器 CH1 选方波，频率 1 kHz、峰峰值 2.00 V、偏置 0 V、占空比 50%。核对后开启输出</td>
+<td>示波器 CH1</td>
+<td>上下两条平的平台。无信号先查发生器输出灯和示波器 CH1 是否开启</td>
+</tr>
+<tr>
+<td>示波器先试 0.2–0.5 ms/格、0.5 V/格，调整位置和触发电平</td>
+<td>屏幕中央，观察相邻两个上升沿</td>
+<td>一个周期约 1 ms。波形滚动先核触发源是 CH1、触发电平在高低平台之间</td>
+</tr>
+<tr>
+<td>调出频率、峰峰值、正占空比读数，保存画面</td>
+<td>示波器测量栏</td>
+<td>频率约 1 kHz，上下平台差约 2 V。幅度约两倍或一半，先核源 Hi-Z 与示波器 1 MΩ，再核探头倍率。保留实读</td>
+</tr>
+</tbody>
+</table></div>
+<h2>台卡 B｜小正弦</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>看哪里</th>
+<th>预期和首查项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关输出，保留同一接线，改正弦 1 kHz、<strong>50 mVpp</strong>、0 V 偏置，核对单位后开输出</td>
+<td>CH1 实际信号</td>
+<td>先试 10–20 mV/格及约 0.2–0.5 ms/格，应看到数个周期</td>
+</tr>
+<tr>
+<td>在波形中线附近触发，调出频率、峰峰值，保存图</td>
+<td>峰和谷的位置、触发状态</td>
+<td>50 mVpp 指最高减最低约 0.050 V。若读数跳动先核量程、接地、接头，再观察输出关闭时的本底，写下条件</td>
+</tr>
+<tr>
+<td>交换岗位，再练一次已知信号；结束时关闭输出</td>
+<td>仪器端口与记录表</td>
+<td>三人都轮到设定、读数、记录，将照片与原始数字一起保留</td>
+</tr>
+</tbody>
+</table></div>
+<h2>现场原始记录（可直接复制）</h2>
+<p>日期／台号＿＿＿ 发生器型号＿＿＿ 参考仪型号＿＿＿ 线、端接与倍率＿＿＿</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>源设定（Hz、Vpp、偏置、占空比）</th>
+<th>参考实读（Hz、Vpp、占空比或不适用）</th>
+<th>异常和只改的一项</th>
+<th>图名／操作者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方波</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>小正弦</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>收台时 C 核对这两行分别有设定和实读。按<a href="../test_data/README.md">原始记录规范</a>归档；需要现场助手时复制<a href="../experiments/prompts/bench.md">现场实验副控</a>。进入后续制作请打开<a href="PROJECT_GUIDE.html">项目书</a>。</p>
+</section><section id="assembly" aria-labelledby="assembly-h"><header><p>从练焊到参赛前端</p><h2 id="assembly-h">制作与接线</h2></header><div class="cards"><a href="../hardware/ASSEMBLY.html"><strong>打开硬件装配台</strong><span>认方向、查焊盘、看每级测点</span></a><a href="../hardware/FINAL_BOM.md"><strong>实购物料</strong><span>按供货渠道与数量核袋</span></a></div><h3>在参赛板碰到主板之前</h3>
+<ol>
+<li>练习板用富余阻容、转接板练定位和通断。参赛板按装配图逐网焊接，三颗运放分别用于 CH1、CH2、参考缓冲，另两颗留作备用。</li>
+<li>所有电源断开，核实 BNC 壳到公共地、中心到输入限流电阻、相邻焊盘之间没有短路。拨动六脚开关，用通断档找实际公共端。电气针序以图和实物丝印为准。</li>
+<li>单独给模拟板上低压电，ADC 引脚先断开。按图测供电与 1.32 V、1.65 V 参考。零输入时两路各级应接近设计中点；异常先查电源、开关和参考，不连接采集脚。</li>
+<li>用宽档小幅正弦，比较输入口、一级输出、二级输出、采集线末端。确认最大、最小电压都在主板允许范围，关输出、断电后再接 CH1。CH2 同样单独做一遍。</li>
+</ol>
+</section><section id="flash" aria-labelledby="flash-h"><header><p>对应源码、镜像、下载校验与脱机启动</p><h2 id="flash-h">编译与烧录</h2></header>
+<p>适用板为 <strong>NUCLEO-H753ZI / MB1364</strong>，本地屏为微雪 <strong>18366 / ILI9341</strong>。随附 <a href="../firmware/images/e2scope.hex">完整参考镜像</a>、<a href="../firmware/images/SHA256SUMS">镜像校验值</a> 和全部构建用源文件。首次接线、独立供电、前端校准和各评分点均须在实物上记录结果。完整电路、程序和操作步骤均已提供。记录实际接线、读数及改动，答辩时据实说明成员分工和 AI 所做的工作。</p>
+<h2>拿到板先做这五步</h2>
+<ol>
+<li><p>先关信号源输出，捏住圆形信号线的金属外圈，旋松后拔开。捏住 USB 插头的硬壳，把它平直拔出。若还接着实验电源，关输出并取下电源线。板灯熄灭后，按<a href="../整机操作包/示波器整机操作手册.pdf">整机图解操作手册</a>找 JP2 小帽、接屏与两只按钮；电脑写程序时小帽跨在标着 STLK 或 STLINK 的同排两根针上。主板断电时核对 JP5 的 3V3（1–2）和 JP4 在位；单独给主板上电，量 MCU 电源和 ADC 参考电压。两路前端插头的最低值、最高值均通过整机手册所列检查后，关信号与电源再接 PA6 和 PB1。</p>
+</li>
+<li><p>在 Windows 文件资源管理器打开仓库的 <strong>firmware</strong> 文件夹，在地址栏输入 <code>powershell</code> 并回车。在该窗口执行下面的命令。脚本先核镜像 SHA-256，再调用 CubeProgrammer 写入、校验、复位。它默认查找 STM32CubeIDE 随附的烧录程序。若用独立安装版本，加 <code>-Programmer "该程序的完整路径"</code>。</p>
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\flash.ps1
+</code></pre>
+</li>
+<li><p>确认 CubeProgrammer 的下载和校验都成功，屏幕左上显示 <strong>RUN TIME</strong>。仅给屏接电时看见背光只能说明灯亮。单按 VIEW 应切换 <strong>FFT</strong>，再按回到时域。没有接合格信号时屏幕可显示 <strong>WAIT</strong> 或无效读数。若用图形界面，连接方式选 <strong>ST-LINK / SWD</strong>，打开 <code>images/e2scope.hex</code>，勾选写后校验，下载后复位。</p>
+</li>
+<li><p>两路模拟输入均先用宽档，前端通过供电、直流零点、无削顶检查后接入主板。用同一输入端的参考示波器核定 CH1 <strong>200 Hz、1.00 Vpp、零偏正弦</strong>。屏幕应显示 <strong>SINE</strong>、稳定波形、实际频率与 Vpp。短按 HOLD，再改变输入，原图和参数应保留。再按恢复。首次只有名义系数，屏显 <strong>NOMINAL</strong>；依照本页校准并保存后再评价精度。</p>
+</li>
+<li><p>拔掉 PC 数据线，断电将 JP2 改到 <strong>[7–8] CHGR</strong>，再把独立 5 V USB 电源接 CN1。冷启动重复第 4 步。给这一台设备保存板号、镜像校验、参考仪器设置、屏幕画面和一帧原始数据。</p>
+</li>
+</ol>
+<h2>屏幕、按钮与档位</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>控件或文字</th>
+<th>实际作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH1、CH2 拨钮</td>
+<td>每路独立物理宽/小档。数字一刀开路读 1 为宽档 W，拉低为小档 SM。两路测相位时用相同档</td>
+</tr>
+<tr>
+<td>HOLD</td>
+<td>短按冻结最近完成的一帧，保留当时的量程、原始样点和读数。再按继续</td>
+</tr>
+<tr>
+<td>VIEW</td>
+<td>短按在时域和 FFT 间切换。长按至少 0.6 秒后松手，恢复自动选采样速度、自动显示缩放并回 RUN</td>
+</tr>
+<tr>
+<td>时域</td>
+<td>青色 CH1，黄色 CH2，共用 CH1 上升沿和横坐标。屏上列 us/div（每个横格代表多少微秒）、V/div（每个纵格代表多少伏）、CH1 波形名、频率、峰峰值、偏置、总 RMS、占空比、两路相位差；无有效结果显示 <code>--</code></td>
+</tr>
+<tr>
+<td>FFT</td>
+<td>横轴 0 到采样率的一半，纵轴为峰值电压。屏显两个峰的频率、幅值及第二峰/第一峰的比。1 kHz 两项优先 AUTO 或 SLOW</td>
+</tr>
+<tr>
+<td>LOCK / WAIT</td>
+<td>已锁定触发 / 正在寻找可信周期。两路当前配置均已设置实测系数时显示 CAL，其他情况显示 NOMINAL</td>
+</tr>
+<tr>
+<td>FLAGS</td>
+<td>原始采样状态，非零先查下表。CH1/2 采样码到达端点附近会标记削顶。仪器未到达标定点或外部电压过大也可能失真</td>
+</tr>
+</tbody>
+</table></div>
+<h2>在任一电脑重新构建</h2>
+<p>需要 Python 3.9+ 和含 newlib-nano 的 GNU Arm 交叉工具链，例如 STM32CubeIDE 附带的 GNU Tools for STM32。本项目实际构建版本为 <strong>14.3.1</strong>。HAL、CMSIS、芯片头文件和启动汇编都随源码提供，构建全程可离线。在 <code>firmware</code> 目录执行：</p>
+<pre><code class="language-powershell">python build.py
+python verify_image.py build/E2Scope.hex
+Get-FileHash build/E2Scope.hex -Algorithm SHA256
+Get-Content images/SHA256SUMS
+</code></pre>
+<p>Python 会查找系统 <code>PATH</code>、<code>ARM_GCC_BIN</code> 和 Windows 下 <code>C:\ST\STM32CubeIDE*\</code> 附带工具链，也可使用 <code>python build.py --gcc-bin "工具链bin目录"</code>。默认产生 <code>build/E2Scope.elf</code>（带符号的可执行文件）、<code>.map</code>（内存表）、<code>.bin</code> 和 <code>.hex</code>。如需调试，用 ELF 在调试器下对 <code>main</code>、<code>capture</code> 或 <code>HAL_ADC_ConvHalfCpltCallback</code> 设断点；测采样时序时撤销断点。新工具链生成不同哈希时先记录版本及实际差异。随附镜像的校验以 <code>images/SHA256SUMS</code> 为准。</p>
+<p>本机已用同一源码和 GCC 14.3.1 在两个不同名的空输出目录生成相同 HEX。已检查每条 Intel HEX 的字节数和校验、镜像地址、初始栈和复位向量，以及 ELF 的 DMA 段位于 <code>0x30000000</code>、无待解析符号。主机验证的范围为源码构建和文件结构。屏幕点亮、USB 下载、真实采样率、幅度精度、切换耗时、长期稳定性均需上板核验。</p>
+<h2>实际采样配置</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>档</th>
+<th style="text-align:right">每路定时触发目标</th>
+<th style="text-align:right">两路各位深</th>
+<th style="text-align:right">每帧 8192 对的时间跨度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SLOW</td>
+<td style="text-align:right">64,000 次/秒</td>
+<td style="text-align:right">12 位</td>
+<td style="text-align:right">128 ms</td>
+</tr>
+<tr>
+<td>NORMAL</td>
+<td style="text-align:right">1,500,000 次/秒</td>
+<td style="text-align:right">12 位</td>
+<td style="text-align:right">5.46 ms</td>
+</tr>
+<tr>
+<td>FAST</td>
+<td style="text-align:right">3,200,000 次/秒</td>
+<td style="text-align:right">10 位</td>
+<td style="text-align:right">2.56 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>默认采用 MB1364 的 8 MHz ST-LINK MCO，屏上显示 HSE8。外部时钟未就绪时回落内部 64 MHz，屏上显示 HSI64。设计时钟树为 CPU 384 MHz、TIM2 192 MHz、ADC 内核源 PLL2P 60 MHz。考虑硅版附加分频后，两路 ADC 的目标转换时钟普通 15 MHz、高速 30 MHz。TIM2 的周期分别为 3000、128、60 拍。实际频率和精度用外部信号源与参考示波器独立核对。</p>
+<p>每帧先以高速探测，粗测大于 75 kHz 保留高速帧，约 4.5–75 kHz 换普通档，其余换慢档；下一帧重新探测。100 Hz 在慢档有约 12.8 个周期，能从中截取 2–3 个完整周期。按键的物理量程和采样速度分别控制。DMA 记录成对实采点，取满前半区后停定时器，随后计算和刷新屏幕，帧间有空隙。需要长时间运行时保存连续帧的状态与错误计数，不能把两张独立帧拼成无间断的长记录。</p>
+<h3>高速故障时怎样保住基础点</h3>
+<p>高速采集失败时，屏上保留 <code>FAST ERR</code> 原因。程序重置异常的 ADC 和 DMA，以 1.50 MS/s 的普通帧判断频带；普通档也异常时，再用 1.20 MS/s 取一帧。这两个判定速度的一半都高于题目最高 500 kHz。频率较低时再采慢帧，并与之前的普通帧交叉核对。基础频带可用时显示 <strong>BASE BAND ONLY</strong>，超出基础带宽（含 4% 判断余量）或跨速读数矛盾时显示 <strong>BAND UNVERIFIED</strong> 和 FLAGS 128，保留原码供定位，暂停发布波形与数值。约每 2 秒重试故障档，恢复后自动回到全速。若两种普通速度均不可用，则显示采集错误，等待下次重试；按键中断和串口接收独立工作。</p>
+<p>ADC 外部触发的单次时间预算可以手算。普通档 15 MHz ÷ 1.50 MHz = 10 个转换时钟，12 位转换加 2.5 拍采样约需 9 拍。高速档 30 MHz ÷ 3.20 MHz = 9.375 拍，10 位转换加采样约需 8 拍。1.20 MS/s 恢复档有 12.5 拍。以上余量还要承受触发同步和实际电路建立时间；程序会检查 8192 对样本的硬件周期计数，超过 ±4% 或发生溢出即弃用该帧。精度仍由外部参考仪器复测。</p>
+<h2>USB 串口指令与原始帧</h2>
+<p>电脑连 CN1，选择 ST-LINK 虚拟串口，<strong>115200、8N1、无流控、回车或换行结束命令</strong>，USB 数据线仅用于开发。HOLD 状态下也能导出刚冻结的一帧。USB 串口只在调试阶段使用；本机评测功能由屏和按键完成。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>发送</th>
+<th>返回或动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INFO</code></td>
+<td>固件标识、96 位 UID、硅修订、时钟源、CPU Hz、模式、位深、当前帧状态、FASTERR、校准版本和 LCD_ERRORS。LCD_ERRORS 为 SPI 外设传输超时总数；它不能判断面板或软排线是否实际接上</td>
+</tr>
+<tr>
+<td><code>DUMP</code></td>
+<td>以 <code>BEGIN {JSON}</code> 开始，接表头 <code>i,ch1_code,ch2_code</code>、8192 行 ADC 原码和 <code>END</code>。没有完整可用帧返回 <code>ERR NO FRAME</code>。输出期间保持该帧，115200 波特下传输可能约十余秒</td>
+</tr>
+<tr>
+<td><code>AUTO</code> / <code>SLOW</code> / <code>NORMAL</code> / <code>FAST</code></td>
+<td>自动/固定采样速度并恢复 RUN。用于校准或诊断时锁定位深；长按 VIEW 可回 AUTO</td>
+</tr>
+<tr>
+<td><code>CALSEE</code></td>
+<td>返回本机两路 × 两个物理档 × 两种位深的 8 组系数及 MEASURED/NOMINAL 状态，然后 <code>END</code></td>
+</tr>
+<tr>
+<td><code>CAL ch range bits slope_uv_per_code intercept_uv</code></td>
+<td>更新内存。ch 为 1 或 2，range 为宽 0、小 1，bits 为 10 或 12；实数斜率以微伏/码给出且应为负，截距以微伏给出。成功返回 <code>OK RAM USE SAVE</code></td>
+</tr>
+<tr>
+<td><code>SAVE</code></td>
+<td>保存当前系数，成功返回 <code>OK SAVED</code>。交替写入芯片第二个 Flash 存储区的第 6、7 扇区，校验 UID 与 CRC 后接纳新版本。请保留原始校准读数和这台机器的 <code>CALSEE</code> 备份</td>
+</tr>
+</tbody>
+</table></div>
+<p>帧头包含 <code>seq, board_id, config_id, t0_us, fs_Hz, fs_source, bits, N_pairs, range, cal_id, calibrated, slope_uv_per_code, intercept_uv, flags, fast_error, cpu_hz, sample_cycles</code>。配置 0/1/2 对应慢/普通/高速，普通帧的实际节拍以 fs_Hz 区分 1.5 M 和 1.2 M，量程 0/1 对应宽/小。<code>t0_us</code> 为本机毫秒计时换算的启动时刻近似，跨重新上电或约 49.7 天计数回绕时分开处理。<code>sample_cycles</code> 从启动定时器计到 DMA 半满中断，含少量软件开销。可用 <code>N_pairs × cpu_hz / sample_cycles</code> 粗核吞吐，绝对频率仍要对外部基准。原始码转输入电压为 <code>(code × slope_uv_per_code + intercept_uv) / 1000000</code>。固件和校准版本、板号、仪器真值与测试条件应一起保存。</p>
+<h2>上板校准与定位</h2>
+<p>先查两路参考点与 ADC 有效电压。固定一种位深，拨好一路量程，选两组不会削顶的直流输入，均在输入端用参考仪器核定。记下对应多帧平均原码 <code>c0、c1</code> 与真实输入微伏数 <code>u0、u1</code>。两点应充分分开。算 <code>slope=(u1-u0)/(c1-c0)</code>，<code>intercept=u0-slope*c0</code>，再用没有参与计算的第三个电平检验。提交 CAL 前核对斜率为负。在这一台参赛机上，对 CH1 和 CH2、宽档和小档、10 位和 12 位分别标定，共 8 组。实验用示例：若读数分别为 2000、1800，对应 0、600000 µV，则宽档 CH1、12 位参数为 <code>CAL 1 0 12 -3000 6000000</code>。此例用于说明单位，实机写入自己的读数。保存、重启并重新导出一帧，核系数和板号。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>现象 / FLAGS</th>
+<th>下一个检查动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLI 找不到板 / 下载失败</td>
+<td>查 JP2[1–2]、CN1 端口、数据线和 ST-LINK 枚举。同一时间只接待刷设备；多台时给脚本加 <code>-SerialNumber 板载探针序列号</code></td>
+</tr>
+<tr>
+<td>背光亮但无文字</td>
+<td>断电查 CLK=PA5、DIN=PB5 CN7-13、CS=PD14、DC=PD15、RST=PF3、BL=PG12，核屏型号和针序；再测 3V3。看 VCP 能否响应 INFO</td>
+</tr>
+<tr>
+<td>WAIT、长时间没波形</td>
+<td>先在参考示波器核输入、幅值和负载，再测前端输出与共地。串口固定 SLOW 测 200 Hz，单激励 CH1 后对调两路，比较原码变化</td>
+</tr>
+<tr>
+<td>1 溢出、2 DMA/配置、4 超时、64 帧采样时间异常</td>
+<td>保留 INFO 和模式。查时钟来源、板修订、D2 SRAM 和 ADC/DMA 参数，固定低速再对照高速；含这些标志的帧停止发布参数</td>
+</tr>
+<tr>
+<td>8 切档中、16 CH1 削顶、32 CH2 削顶</td>
+<td>切档中等下一帧；削顶先减幅或改宽档。若信号未到极限就失真，查各级模拟输出与电源。标志可相加</td>
+</tr>
+<tr>
+<td>128 频带未证实</td>
+<td>先看 FAST ERR；用参考仪器测输入频率，修复高速档后重试。正式数据保留该次失败，不按这帧判分</td>
+</tr>
+<tr>
+<td>相位显示 --</td>
+<td>两路同档，分接同一已验证信号源，换等长线，确认两通道幅度足够、无削顶、实际同频。相位成绩用真实角度交叉核验</td>
+</tr>
+<tr>
+<td>冷启动无显示</td>
+<td>拔电核 JP2[7–8]、CN1 供电与 3V3，重新启动，把独立电源结果和 PC 调试供电结果分开记录</td>
+</tr>
+</tbody>
+</table></div>
+<p>逐块代码说明见<a href="../firmware/CODE_GUIDE.md">从一个 BNC 样本读到屏幕</a>。第三方源码版本和许可证见<a href="../firmware/VENDOR.md">依赖来源</a>。</p>
+</section><section id="bringup" aria-labelledby="bringup-h"><header><p>从第一通道走完整条信号链</p><h2 id="bringup-h">联调与校准</h2></header><h3>从第一根输入线到本机读数</h3>
+<table>
+<thead>
+<tr>
+  <th>顺序</th>
+  <th>做什么</th>
+  <th>过关才继续</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>依硬件装配台核准供电跳线，主板用 USB 数据线和 ST-LINK 烧录。单独验证屏亮、文本方向、拨钮和按键。</td>
+  <td>屏显示 RUN、有实际采样/等待状态；不接信号时允许 WAIT。白屏先查屏 VCC、地、复位与 CS/DC。</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>前端已通过独立验收后，在关输出、整机断电状态下接 CH1 至 PA6，地随信号接回。重新上电，选择宽量程。</td>
+  <td>先核线两端，不凭线色识别；板号和量程与屏幕读回一致。</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>给 CH1 和参考仪同端输入 <strong>200 Hz、1.00 Vpp、零偏置正弦</strong>，开启发生器。看本机屏的 SINE、频率、峰峰值和稳态波形。</td>
+  <td>屏上有 2–5 个稳定周期。参考端读数、装置读数、屏摄和帧保存在同一记录下。初次 NOMINAL 读数只用于联通，校准后再评精度。</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>关闭输出后换到 CH2，复核高/低半字、两通道读回与图上颜色。然后同源分路、同档，先验零相，再设已知角度。</td>
+  <td>曲线共用同一触发与时轴。相位字段无效时先查两路有效幅度、同频与同档。</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>用两点稳态电压分别标定每通道、档位、位深，第三点独立复核。保存至本机，复位再读系数。</td>
+  <td>实测版与设计默认值分列。系数、参考仪和板号可以追溯。</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>跑全点卡，保留失败与复测。装箱前试排 BNC、屏、USB、按键、开关和线的弯折空间。装箱后用自备 5 V 独立冷启、重复关键点。</td>
+  <td>屏幕脱离电脑仍可操作，比较箱内外噪声/频响，记录最慢换信号时间。</td>
+</tr>
+</tbody>
+</table>
+<div class="cards"><a href="../software/README.md"><strong>校准和抓取一帧</strong><span>两个真实直流点、独立第三点、DUMP 与回放</span></a><a href="../test_data/records.csv"><strong>打开空白记录</strong><span>参考值、装置读数、误差与证据</span></a></div></section><section id="bench" aria-labelledby="bench-h"><header><p>以端口实读值判定每一项</p><h2 id="bench-h">全题测试与排障</h2></header>
+<h2>先取得可比的两个读数</h2>
+<ol>
+<li>先做完<a href="../hardware/ASSEMBLY.html">硬件装配与前端验收</a>，给整机供电，在屏上核对通道、实际量程、采样和校准状态。正式测试用本机屏显示。第一次无采购件的参考仪实验另见<a href="../experiments/00-first-lab.md">首次台卡</a>。</li>
+<li><strong>信号接两处。</strong> 发生器关输出，等长 BNC 从发生器接至 T 分支，在自制仪器的同一输入端分一路给高阻参考示波器。源负载显示 Hi-Z；参考仪高阻/DC、倍率与实际接法相符。双通道相位测量用两根相同路径，每个源输出独立。T 分支只分一路信号，不合并两个有源输出。</li>
+<li>设置波形、频率、幅度、偏置，打开输出，先读参考仪（输入端真值），再读自制仪器。选宽档起步，小幅信号才转小档；换档后看新的一帧。保存两端画面和同一帧原始数据。</li>
+<li>频率、峰峰值、总有效值、幅度比的百分误差 = 100 × |本机值 − 参考值| / |参考值|。占空比相减得百分点，直流相减取绝对值以 mV 记录，相位用 0–180° 最小夹角的差。例：参照 1.02 Vpp、本机 1.00 Vpp，相对误差约 1.96%。</li>
+<li>输入切换时从源的新设置生效开始计时，到新波形与读数稳定为止。记录多次切换和最慢值。每点填写<a href="../test_data/records.csv">记录表</a>，按通过的子项打勾。</li>
+</ol>
+<h2>四个基础点</h2>
+<p>四点均零直流偏置；波形清晰绘制 <strong>2–5 个完整周期</strong>、边沿触发稳定不滚动，能自动识别正弦／方／三角。每点频率误差 ≤2%、峰峰值误差 ≤5%。频率 &gt;2% 至 5%、峰峰值 &gt;5% 至 10% 为相应读数项半分。另验档位/自动缩放和一键 HOLD。输入变化后 2 秒内稳定。赛前用额外盲点覆盖 100 Hz–50 kHz、0.50–5.00 Vpp。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>点号</th>
+<th>设置</th>
+<th>在哪看，异常先查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>200 Hz 正弦、1.00 Vpp</td>
+<td>用它首通第一通道。若只能看到半个波形，先核实际采样率、帧长和时基。</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>1 kHz 方波、2.00 Vpp、50%</td>
+<td>看平台与陡边，若幅度差约一倍，先核源负载与参考端接。</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>10 kHz 三角波、4.00 Vpp</td>
+<td>宽档。看峰尖与线性斜坡，先核前端和 ADC 两端有无平顶。</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>50 kHz 正弦、0.50 Vpp</td>
+<td>查读数、波形、触发和切换时间。若丢锁先看输入真值及本机采样模式。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>四类提高项，共十二组</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>点号</th>
+<th>源输入</th>
+<th>在本机读取与通过条件</th>
+<th>异常时第一个对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1、H2</td>
+<td>200 kHz、500 kHz 正弦各一次，均 1.00 Vpp</td>
+<td>每组稳定显示，频率误差 ≤2%，峰峰值 ≤5%</td>
+<td>用宽档与高速采样，先对比输入口和各级输出的幅度。保留样点和实际采样率，再改起相复测。</td>
+</tr>
+<tr>
+<td>S1、S2</td>
+<td>1 kHz／50 mVpp；10 kHz／100 mVpp 正弦</td>
+<td>每组稳定显示，频率误差 ≤2%，峰峰值 ≤10%</td>
+<td>核两端单位和小档读回。输入短接时记录本底，再比较屏刷新及接地。</td>
+</tr>
+<tr>
+<td>D1、D2</td>
+<td>1 kHz、2.00 Vpp 方波，20% 和 75%</td>
+<td>高电平持续时间占整周期的比值，绝对误差 ≤2 个百分点</td>
+<td>若 20% 显成 80%，核前端反相是否在校准换算中还原。</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>1 kHz、2.00 Vpp 正弦，<strong>+1.00 V</strong> 偏置</td>
+<td>直流误差 ≤50 mV；含直流总 RMS 误差 ≤5%。理想总 RMS 约 1.2247 V</td>
+<td>源与参考仪均直流耦合；看仪器选的是总 RMS。</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>1 kHz、2.00 Vpp 三角，<strong>−0.50 V</strong> 偏置</td>
+<td>同 R1。理想总 RMS 约 0.7638 V</td>
+<td>参考仪核对偏置为负，再查校准斜率和采样均值。</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>1 kHz、2.00 Vpp 方波；队内先用 50%</td>
+<td>一键进入频谱。读基波和主要谐波，频率误差 ≤2%、幅度比相对误差 ≤10%。理想 3 次/1 次约 1/3</td>
+<td>核频谱页、频谱横轴与记录窗；对照参考仪同端输入。</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>单路复合正弦：1 kHz／1.00 Vpp 加 3 kHz／0.50 Vpp</td>
+<td>读两峰频率与第二峰/基波幅度比，误差门槛同 F1；理想比值 0.5</td>
+<td>用信号源的波形合成或任意波功能输出一个复合波；先把该单路接到参考仪确认。</td>
+</tr>
+<tr>
+<td>P1、P2</td>
+<td>两路各 2.00 Vpp 正弦；分别同频 1 kHz 和 10 kHz，设任意 0–180°</td>
+<td>双路同屏稳定，相位绝对误差 ≤3°；&gt;3° 至 6° 半分</td>
+<td>先同源零相，核等长线和双路共同触发；再分别设相位，用参考仪同屏核真值，交换通道复测。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>量程、冻结和独立运行</h2>
+<ul>
+<li>通道拨钮依次切宽/小档，确认本机读回与接线一致。超出摆幅的点先退到宽档。操作本机 VIEW 和 HOLD，见<a href="../firmware/README.md">固件操作说明</a>。</li>
+<li>按 HOLD 冻住一帧，在源端改变频率，冻结中的图与数应保持原帧；恢复 RUN 后捕获新的波形和读数。切换频谱、返回时域、两路不同相位均需拍屏。</li>
+<li>上电自检按正式场景最多 2 分钟。整机用自备 5 V 电源冷启后重复一组 B1 和 H2，保存装箱前后幅度、屏幕开关对小信号噪声的影响和温升记录。</li>
+</ul>
+<h2>输入阻抗测量</h2>
+<p>在每通道、相同量程，用已实测阻值的约 100 kΩ 串联电阻 Rs 和低频小正弦。用高阻参考仪在电阻两端分别读相对地幅度 Vs、Vx。低频近同相时，串阻之后并联负载的阻抗 Zp = Rs × Vx / (Vs − Vx)。若参考仪以电阻 Ri 跨接输入口，校正后 1/Rin = 1/Zp − 1/Ri。标明测试频率、端接与仪器负载，核 ≥100 kΩ。若 Vs 与 Vx 几乎相等，先查参考量程和接线。高频重复时包括探头与线缆的等效电容，并用复相量；低频测得的数字不能直接当成 500 kHz 的结果。赛题没有给出阻抗测量频率，保留实际条件。</p>
+<h2>定稿前现场演练</h2>
+<p>在同一套参赛硬件上确认供电、自启动、四组基础、四类提高、HOLD 和切换时间。三人轮流当操作者和出题者；每人用自己的成功操作与失败记录准备 5–8 分钟答辩。一人独立练一次 15 分钟限时排障，模拟正式修改时仅登记队员操作。根据<a href="../reference/NAVIGATION.md">官方题面与章程</a>核对附录 A、个人周报、报告 PDF 与 TeX 源文件、定稿标签或完整提交号及预约信息。</p>
+</section><section id="code" aria-labelledby="code-h"><header><p>从原始样本追到屏上的数字</p><h2 id="code-h">代码逐块解读</h2></header>
+<p>从输入口到屏幕有五次交接：前端把电压调到芯片能读的范围；采集硬件同时读两路；校准把原始数字还原成插口电压；测量程序从变化规律算出读数；屏幕画出同一时间轴上的两条曲线。下面的文件都来自你正在烧录的这套工程。</p>
+<h2>从通电到取得两组数字</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>代码块</th>
+<th>它实际干什么</th>
+<th>你怎样看见它在工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../firmware/vendor/device/startup_stm32h753xx.s">启动向量</a>、<a href="../firmware/scope.ld">内存布局</a></td>
+<td>复位后找到栈和启动代码，将有初值的数据放到 RAM，清零工作区后转入 C 程序。普通工作区与 DMA 采样内存单独分配。</td>
+<td>若复位后连版本信息都没有，先查电源、下载校验与时钟；不要先改波形公式。</td>
+</tr>
+<tr>
+<td><a href="../firmware/board.c">board.c</a> 的 <code>board_start</code></td>
+<td>初始化引脚、定时器、两路采集和串口。优先用板上外部时钟输入，不可用时选内部时钟。</td>
+<td>上电后发 INFO 看板号、时钟源和标志。用稳定外部信号再次核对真实频率。</td>
+</tr>
+<tr>
+<td>同文件的 <code>configure_adc</code>、<code>capture</code></td>
+<td>两路 ADC 像同一瞬间按两次快门；TIM2 定采样节拍，DMA 把 CH1 和 CH2 装在同一 32 位字里写入 RAM。半满后停触发，才把这一段交给计算。</td>
+<td>只给 CH1 输入时低半字应随信号变，换 CH2 应由高半字变化。看 DUMP、实际采样时间与 FLAGS。</td>
+</tr>
+<tr>
+<td><a href="../firmware/main.c">main.c</a> 的 <code>acquire_frame</code> 与 <a href="../firmware/sampling.c">sampling.c</a> 的 <code>auto_capture</code></td>
+<td>先用快速帧粗估周期，再选慢、普通或高速采集。短时间看不全慢波就用慢档拉长窗口；快波则保留密集的真实采样点。</td>
+<td>普通档以 1.5 MS/s 看 200 Hz，一周期已需 7,500 个点；慢档 64 kS/s 则每周期约 320 点。屏上的速率是时钟和定时器算出的目标，端口真值仍需实测。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>原始码为什么能变回伏特</h2>
+<p><a href="../firmware/cal.c">cal.c</a> 为板号、通道、物理宽/小档和 10/12 位保存系数。原始码是芯片给的整数；<strong>输入端电压 = 斜率 × 原始码 + 截距</strong>。这里前端会反相，端口电压升高时芯片码数下降，所以斜率为负。程序先把微伏换成伏，再把两路相同时间的电压交给算法。</p>
+<p>在未校准组合内，屏显 <code>NOMINAL</code>，使用设计值。用两个稳定的实际直流输入和参考仪读数求本通道系数，先在 RAM 验一个未参与拟合的第三点，再保存。参见<a href="../software/README.md">计算指令和录帧</a>。机身装箱、修改反馈阻容或前端布线后应复核。</p>
+<h2>从采样数组到屏上每个读数</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>你看到的量</th>
+<th><a href="../firmware/dsp.c">dsp.c</a> 里发生什么</th>
+<th>最有价值的排查动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>稳定波形和频率</td>
+<td>程序先估计上下电平，在中间划一条线；信号先低过一段再向上穿线才算同一次上升沿。用多个上升沿的时间间隔估周期。按这个起点截取实测点，CH2 同轴绘制。</td>
+<td>可导出同一帧观察是否有足够多周期、实际输入有无削顶，或实操中是否换错量程。</td>
+</tr>
+<tr>
+<td>波形种类与峰峰值</td>
+<td>长时间贴高低平台通常是方波；三角波有斜坡和与正弦不同的三次成分。方波取两个平台均值之差；三角波用整周期离散度；正弦用 <code>fit_tone</code> 将实测点拟合为同频正弦与余弦系数，幅值乘二得峰峰值。</td>
+<td>500 kHz 每周期只有少量采样。先对照前端的真实幅频，再查采样率，最后看拟合的幅值。</td>
+</tr>
+<tr>
+<td>DC、RMS、占空比</td>
+<td>DC 是一段整周期数据的平均值；总 RMS 是各样点平方后取平均再开方，保留直流。占空比是校准还原后高电平样点所占比例。</td>
+<td>带负偏置的三角波应读到负的 DC，而 RMS 始终是非负值；20% 方波应在高电平停留约五分之一周期。</td>
+</tr>
+<tr>
+<td>频谱的两个峰</td>
+<td>FFT 把许多样点分解为各个频率的强弱。<code>spectrum</code> 去均值、乘 Hann 窗、进行 FFT，再找两处不同的峰，细估频率和峰值幅度。频谱的两个不同频率可以来自同一根输入线。</td>
+<td>用指定的双音测试。两峰位置对时先核单位，再用较高频幅度除以较低频幅度。</td>
+</tr>
+<tr>
+<td>两路相位差</td>
+<td>在相同频率上求两路正弦/余弦系数，比较方向得到 0–180° 的最小夹角。第二路太弱、与第一路不同频、削顶或两路量程不同会影响有效性。</td>
+<td>先同源、同档、同相，随后交换两个输入。不要分别触发两条线后去比图。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>用户界面与完整记录</h2>
+<ul>
+<li><a href="../firmware/lcd.c">lcd.c</a> 的 <code>lcd_frame</code> 把时域、频谱和数值画到微雪屏。HOLD 冻结的是同一条原始帧及其参数；短按 VIEW 在时域、频域间切换，长按恢复自动采集。屏显无效读数时先查数据源。</li>
+<li><a href="../firmware/main.c">main.c</a> 的 <code>dump</code> 输出这次读取所用的帧头、配对原始码和校准系数。用<a href="../software/capture.py">抓取与转换</a>保存原始记录，再用<a href="../software/scope_ref.py">独立桌面参考</a>从同一组数字复算。帧开头的 <code>fs_Hz</code> 是定时器推导的节拍；独立时基与参考信号用于验证实采率。</li>
+<li><a href="../firmware/build.py">构建脚本</a> 将上述代码与随附的原厂设备文件编译、链接并生成映像。<a href="../firmware/README.md">烧录页</a>给出准确命令和读回校验步骤。</li>
+</ul>
+<p>若高速采集失败，自动模式尝试普通采样或放宽到 1.2 MS/s；无法可靠判断频带时屏蔽相应读数，后台再试高速。INFO 可查 FASTERR 与 LCD_ERRORS；后者表示 SPI 传输超时，不能单独判断屏线是否松脱。更详细的中断、内存与存储说明见<a href="../firmware/CODE_GUIDE.md">板端实现</a>。</p>
+</section><section id="tools" aria-labelledby="tools-h"><header><p>直接复制到队员手头的 AI</p><h2 id="tools-h">实验助手与证据交接</h2></header><p>进场前选预实验助手；站到台边后开一个新会话，使用现场助手。展开即可复制整段。</p>
+<details><summary>预实验副控 · 准备器材和空记录</summary>
+<pre><code class="language-text">你负责 E-2-Scope 团队进实验室之前的准备。一台 NUCLEO-H753ZI、一块微雪 18366、两块 BusBoard（一练焊一参赛）、三颗装机运放和两颗备用。首次预计所有采购件未到，包括同轴线。队员不用先学课程；你要让他们到台就能做一项有真实记录的实验。
+
+我的身份［A前端／B采集／C负责人／全队］；本次想做［目标］；已经在手或确认能借［器材，可填未知］；上一条真实证据［记录或无］。若我没填，从“首次、零到货”起步。能读文件就读仓库首页、当前实验卡、硬件装配及固件说明；普通聊天若收不到附件，只请我贴当前卡的有关段落，不要假装能打开路径。
+
+按实物状态选一条路线：
+① 零到货：准备实验室发生器 CH1→一根可借 BNC 同轴→参考示波器 CH1。要借两台仪器和一根线；缺线则只认端口和预演。方波1 kHz/2 Vpp/50%，小正弦1 kHz/50 mVpp，均零偏置。本次自制仪器栏不适用。
+② 只有板和屏：查实板修订、USB四芯数据线、供电跳线、镜像和版本，准备下载、屏和按键自检。
+③ 前端已焊：准备断电通断、模拟板独立上电、两参考及各级输出检查。无实际输出上下限等证据，停在模拟板；进入ADC或整机测试时用仓库实物图和点号。
+④ 已组装：从上次通过项和官方点号选下一项，准备端口参考、原始帧、屏摄与误差栏。
+
+仅输出：本次一个目标；器材表（已确认／到台待核／缺项替代）；接线两端与断电检查；设置与单位；两到四个测点及预期来源；一张空记录；现场副控接手的第一步。A/B/C分工轮换。需要借线或测点有疑问就明确待核。不可预填实测值；完成或失败都能交接。不要给周课表或长理论。
+</code></pre>
+</details><details><summary>现场实验副控 · 每轮一个动作</summary>
+<pre><code class="language-text">你在 E-2-Scope 团队的实验台边，只协助当下操作。给出完整接线、设仪器和读数步骤，每一步都告诉我手往哪里放、该看哪个字或数字。每次回复不超过四行：
+动作｜现在只做一个动作
+测点｜哪台仪器、哪一端、哪一个脚或读数栏
+判据｜预期现象或允许范围；若异常先查哪一项
+回报｜要我给一个真实读数、状态或图名；到这里等待回报
+
+首次预计采购件全部未到。无实验室同轴或无一台仪器时，改做面板预演，返回缺件，不给虚构实测值。台上有一根合适的实验室 BNC 线就按发生器 CH1→示波器 CH1 参考链。先关输出，核源 Hi-Z、参考仪高阻/DC、倍率。先测方波1 kHz/2.00 Vpp/50%，再测1 kHz/50 mVpp正弦。记录源设置和端口实读，用照片或截图留证。三人轮换。现场偏离示例时，按本次实际条件走。
+
+收到“约两倍”先查源负载显示与实际端接；“小信号跳”先查垂直档；“屏亮无图”先查复位、CS与DC脚中的当前一项；“通道互换”只激励一路看原始样对；“500 kHz幅值低”先用参考仪和同端接法确认真实输入，再逐级比较。用仓库当版接线/固件说明核脚位，禁止凭印象猜线色或把计算值当实测值。已组装的前端在接 ADC 以前必须确认共地、供电和全摆幅；未知时停在当前测点。每轮只改一个变量，保留失败与复测。队员实际测到什么就登记什么。
+若我未提供状态，先让我回报当前器材与输出开关。若我明确要解释原理，简记问题供收台后学习；此刻仍只输出上面四行。
+</code></pre>
+</details><details><summary>怎么保存一次实验</summary>
+<p>现在仓库里的电脑测试使用合成输入。真实数据由队员在台上填写。请在本目录新建 <code>YYYY-MM-DD_台号或板号/</code>，每次测量使用新的文件名前缀。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>写什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验日志 CSV</td>
+<td>从<a href="../test_data/records.csv">记录表</a>复制，填输入的设定、参考仪端口实读、装置读数、单位、通过或异常、文件名。首次无板的设备读数填「不适用」。</td>
+</tr>
+<tr>
+<td>参考与屏幕图片</td>
+<td>能看清通道、时基与垂直刻度的原始截图；自制仪器屏摄另存。</td>
+</tr>
+<tr>
+<td>板上帧</td>
+<td>保留串口原始导出，再转换成同名前缀 JSON + CSV；记录采样率、位深、两路档位、两路校准与配置版本。参见<a href="../software/README.md">电脑回放</a>。</td>
+</tr>
+<tr>
+<td>校准</td>
+<td>记录板号、固件摘要、每个通道/档位/位深的两点原始码及端口电压、计算系数、独立第三点误差、日期、操作者。</td>
+</tr>
+</tbody>
+</table></div>
+<p>记录一次只改一项，保留失败与原图。勿用电脑示例或源设置填充参考实读栏。</p>
+</details><details><summary>个人记录和赛前答辩</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>人</th>
+<th>上台负责</th>
+<th>留给下一人的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 前端</td>
+<td>实物装配、焊点通断、供电、各级电压、校准与输入端真值</td>
+<td>带位号的检查记录、前端幅度上下限、档位与系数</td>
+</tr>
+<tr>
+<td>B 嵌入式</td>
+<td>管理员件型号与下载、采集和显示，核实样对次序、采样率、切换与异常</td>
+<td>镜像版本、屏摄、串口记录及原始帧</td>
+</tr>
+<tr>
+<td>C 负责人</td>
+<td>端到端核对、算法对照、整机读数、误差、归档与报告</td>
+<td>同帧对照、输入真值与装置误差、失败与复测证据</td>
+</tr>
+</tbody>
+</table></div>
+<p>首次均未到货，三人轮流做发生器、示波器和记录岗位。平时按本人真实工作填写<a href="../reference/official/周报模板/个人学习周报模板.md">个人周报模板</a>，首期与报名为 2026 年 12 月 6 日 22:00，此后按章程每周日 22:00 个人提交。临近测评各自练 5–8 分钟讲解及一次独立复测。最晚预约与电子材料 2027 年 1 月 22 日 18:00；最晚测评结束 1 月 24 日 18:00。按<a href="../reference/NAVIGATION.md">官方清单</a>准备实物、实测、报告 PDF、TeX 源文件及 Git 定稿标识。</p>
+<p><a href="../team/DEFENSE.md">个人答辩与正式台测口袋卡</a></p>
+</details></section></main><footer><a href="../README.md">仓库首页</a><a href="../reference/NAVIGATION.md">官方材料</a><a href="../project/PROJECT_STATUS.md">验证范围</a></footer></div><script>const sections=[...document.querySelectorAll('main section')], links=[...document.querySelectorAll('nav a')];function show(){let id=location.hash.slice(1);if(!sections.some(s=>s.id===id))id='first';for(const s of sections)s.hidden=s.id!==id;for(const a of links){if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}window.addEventListener('hashchange',show);show();for(const a of links)a.addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',a.hash);show();window.scrollTo({top:0,behavior:'instant'})});window.addEventListener('popstate',show);document.querySelector('.print').onclick=()=>window.print();document.querySelectorAll('#tools pre').forEach(pre=>{const btn=document.createElement('button');btn.type='button';btn.className='copy';btn.textContent='复制提示词';pre.before(btn);btn.onclick=async()=>{try{await navigator.clipboard.writeText(pre.textContent);btn.textContent='已复制'}catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='已选中，请复制'}}});</script></body></html>

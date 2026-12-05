@@ -1,0 +1,2 @@
+# Intel HEX is ASCII but the release digest covers its exact bytes.
+images/*.hex -text

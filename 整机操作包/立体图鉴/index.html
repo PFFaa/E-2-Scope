@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-2-Scope · 硬件立体图鉴</title><link rel="stylesheet" href="viewer.css"><script defer src="catalogue.js"></script><script defer src="viewer.js"></script></head>
+<body><header><div class="top"><span>E² 杯 / E-2-Scope</span><strong>硬件立体图鉴</strong></div></header><main>
+<div class="intro"><h1>把器件转到手里的方向</h1><p>选一件器材，拖动查看正反面，点击数字找到实物特征。所有图都是可旋转的教学近似网格。核准脚序看实物丝印和手册，判定料值看原袋标签。</p></div>
+<div class="pick"><label>类别<select id="group" aria-label="筛选器件类别"></select></label><label>器件<select id="part" aria-label="选择器件"></select></label></div>
+<div class="work"><section class="viewer" aria-label="可旋转的三维器件"><div class="viewbar"><strong id="shown">正在打开模型</strong><span>离线立体识别</span></div>
+<div class="stage" id="stage"><canvas id="mesh" tabindex="0" aria-label="器件三角网格。方向键旋转，加减键缩放，Home 键复位。"></canvas><div id="pins" aria-label="模型热点"></div></div>
+<div class="tools" aria-label="转动和缩放"><button data-pose="home">推荐视角</button><button data-pose="top">顶面</button><button data-pose="bottom">底面</button><button data-pose="end">端面</button><button id="smaller" aria-label="缩小">−</button><button id="larger" aria-label="放大">＋</button><button id="labels" aria-pressed="true">热点开</button></div>
+<p class="hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和加减号。手机可点上方按钮翻面。</p></section>
+<aside><h2 id="name"></h2><p class="sku" id="spec"></p><p id="qty"></p><div class="section"><h3>看哪里</h3><p id="feature"></p><h3>怎样确认</h3><p id="check"></p></div>
+<div class="section"><h3>点选实物特征</h3><div id="landmarks"></div><p id="focus" role="status"></p></div>
+<div class="section"><a id="download" download>保存此件的独立 GLB 模型</a><p class="hint">GLB 含网格、颜色和热点位置，可随单件交接。</p><p id="ref"></p></div></aside></div>
+<noscript><p>交互图鉴需要浏览器启用本地 JavaScript。纸质项目书中的每件器材都有对应静态图。</p></noscript></main></body></html>

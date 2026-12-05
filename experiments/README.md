@@ -1,9 +1,6 @@
-# 实验方案与记录目录 (`experiments/`)
+# 实验入口
 
-本目录用于存放实验测试计划、校准步骤、联调日志与问题排查记录，包括但不限于：
-
-- 分模块测试方案与验收清单
-- 调试过程记录、异常现象与解决结论
-- 与 `test_data/` 中原始数据对应的实验条件说明
-
-> 原则：所有实验记录须基于真实实验过程，如实记录测试条件与结果。
+1. [首次实验 · 无到货](00-first-lab.md)
+2. [从制作到整机的项目书](../docs/PROJECT_GUIDE.html)
+3. [官方测点与实测方法](EXPERIMENT_ROADMAP.md)
+4. [预实验助手](prompts/prelab.md) · [现场助手](prompts/bench.md) · [原始记录](../test_data/README.md)

@@ -64,3 +64,10 @@ History/
 __Previews/
 *.SchDocPreview
 *.PcbDocPreview
+
+# Windows 操作包首次启动时解出的本地工具
+整机操作包/tools/runtime/
+整机操作包/tools/openocd-cache/
+
+# Local page-render proofs
+/manual_src/digital/proof-*.jpg

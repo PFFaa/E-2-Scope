@@ -1,39 +1,23 @@
-# E-2-Scope
+# E-2-Scope｜双通道简易数字示波器
 
-第三届 E² 杯电子设计竞赛参赛项目。
+器件还没备齐时，先借信号源、参考示波器和一根 BNC 公对公线，完成方波与正弦波的台架记录。
 
-## 项目目标
+**从 [204 页整机操作手册 PDF](整机操作包/示波器整机操作手册.pdf?raw=1) 开始。** PDF 内附完整执行包。也可从 GitHub 下载整个仓库并解压，再双击 [离线立体图鉴](整机操作包/立体图鉴/index.html) 的 `index.html`。
 
-制作一台独立运行的数字示波器与波形参数分析仪。
+**双击本地 [图文项目书](docs/PROJECT_GUIDE.html)**。可离线阅读，打开后选择当前实验；现场卡可直接打印。
 
-## 参赛信息
-
-- 赛道：仪器仪表类
-- 题目：简易数字示波器与波形参数分析仪
-- 组别：新生挑战老生组
-- 团队人数：3人
-
-## 项目模块
-
-- 模拟信号调理
-- ADC高速采集
-- 嵌入式控制
-- 数字信号处理
-- 波形显示
-- FFT与双通道相位测量
-
-## 项目原则
-
-所有实测数据必须来自真实实验。
-
-## 当前进展与阅读入口
-
-截至 2026-12-01，已完成首轮方案和两套硬件预算，等待团队确认进入实施。整机采样率、测量精度和稳定性均待上板实测。
-
-| 想了解什么 | 从哪里开始 |
+|我现在要做什么|打开|
 |---|---|
-| 当前里程碑与下一步 | [项目状态](project/PROJECT_STATUS.md) · [总计划](project/MASTER_PLAN.md) |
-| 选型依据与采购明细 | [技术评审](hardware/TECHNICAL_REVIEW.md) · [两套 BOM](hardware/FINAL_BOM.md) |
-| 模块怎样接、仪器怎样验 | [接口约定](project/INTERFACE_CONTROL.md) · [实验与验收路线](experiments/EXPERIMENT_ROADMAP.md) |
-| 队员怎样开始 | [队友交接](team/TEAM_HANDOFF.md) · [任务分工](team/TEAM_ASSIGNMENTS.md) · [软件学习路线](team/SOFTWARE_LEARNING_PLAN.md) |
-| 赛题依据与外部协助 | [官方资料](reference/official/README.md) · [AI 使用记录](docs/AI_USAGE.md) |
+|第一次到台，器件都没到|[现场双面卡 PDF](experiments/首次实验台卡.pdf) · [详细步骤](experiments/00-first-lab.md) · [空记录 CSV](test_data/records.csv)|
+|收货、练焊、制作参赛前端、逐点查线|[硬件装配台](hardware/ASSEMBLY.html) · [已采购用料表](hardware/FINAL_BOM.md)|
+|下载完整固件，或自己重新编译|[烧录说明](firmware/README.md) · [完整固件 HEX](firmware/images/e2scope.hex)|
+|想知道这段程序在做什么|[逐块代码解读](docs/CODE_GUIDE.md) · [双通道接口约定](project/INTERFACE_CONTROL.md)|
+|第一次让自制仪器看到真实信号|[项目书中的整机联调](docs/PROJECT_GUIDE.html#bringup)|
+|校准、导出数据、与同帧计算对照|[电脑工具](software/README.md) · [测量记录](test_data/README.md)|
+|跑完全题或准备答辩|[四组基础及十二组提高条件](experiments/EXPERIMENT_ROADMAP.md) · [赛前答辩口袋卡](team/DEFENSE.md)|
+|查个人学习周报|[周报目录](docs/weekly_reports/)|
+|打开一个实验助手|[预实验副控](experiments/prompts/prelab.md) · [现场实验副控](experiments/prompts/bench.md)|
+
+**实物配置** 一块 NUCLEO-H753ZI、一块微雪 18366、一台参赛机。两块 BusBoard 分别练焊和制作参赛前端，五颗 OPA2320 中三颗装机、两颗备用。主板负责本地采集、计算和显示，电脑只作下载、调试与对照。
+
+[当前验证范围](project/PROJECT_STATUS.md) · [官方赛题及模板](reference/NAVIGATION.md) · [外部资源记录](docs/AI_USAGE.md)

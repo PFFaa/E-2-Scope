@@ -18,8 +18,8 @@
 |校准、导出数据、与同帧计算对照|[电脑工具](software/README.md) · [测量记录](test_data/README.md)|
 |跑完全题或准备答辩|[四组基础及十二组提高条件](experiments/EXPERIMENT_ROADMAP.md) · [赛前答辩口袋卡](team/DEFENSE.md)|
 |查个人学习周报|[周报目录](docs/weekly_reports/)|
-|打开一个实验助手|[预实验副控](experiments/prompts/prelab.md) · [现场实验副控](experiments/prompts/bench.md)|
+|平时备赛，想请助手帮忙认器材或看读数|[进实验室前准备](experiments/prompts/prelab.md) · [在实验台上排查](experiments/prompts/bench.md)|
 
 **实物配置** 一块 NUCLEO-H753ZI、一块微雪 18366、一台参赛机。两块 BusBoard 分别练焊和制作参赛前端，五颗 OPA2320 中三颗装机、两颗备用。主板负责本地采集、计算和显示，电脑只作下载、调试与对照。
 
-[当前验证范围](project/PROJECT_STATUS.md) · [官方赛题及模板](reference/NAVIGATION.md) · [外部资源记录](docs/AI_USAGE.md)
+[当前验证范围](project/PROJECT_STATUS.md) · [官方赛题及模板](reference/NAVIGATION.md) · [参考程序来源与 AI 使用说明](docs/AI_USAGE.md)

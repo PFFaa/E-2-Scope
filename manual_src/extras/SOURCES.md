@@ -11,3 +11,4 @@
 - Windows x64 随包运行环境使用 Python 官网的嵌入版、PyPI 的 NumPy 与 pySerial 发行文件。其版本、源件摘要与各自许可证保存在 tools/runtime-win64.zip 内。ST 下载器使用电脑上安装的 STM32CubeProgrammer 或 STM32CubeIDE 随附版本。[ST 官方下载页](https://www.st.com/en/development-tools/stm32cubeprog.html)
 
 - 操作包同时附有 [xPack OpenOCD 0.12.0-7 Windows x64 原版](https://github.com/xpack-dev-tools/openocd-xpack/releases/tag/v0.12.0-7)，用目标 STM32H7 双存储区配置执行写入、验证、复位。完整发行包保留许可证与构建信息，[发行工程与对应源清单](https://github.com/xpack-dev-tools/openocd-xpack/tree/v0.12.0-7)可查。
+- 随包的主板参考程序和电脑波形分析程序由 Codex 编写。主板启动文件和驱动使用 ST 与 Arm 的代码。包中的 e2scope.hex 是这版主板源码的编译结果。电脑上已核对文件并用模拟波形做过检查。实机读数需要和当次板号、程序版本一起记录。Codex 也参与了输入电路设计，并据此绘制装配图、编写手册。

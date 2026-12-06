@@ -64,7 +64,7 @@ def run(work,dest,exe):
         marks.append([1,s,a])
         for row in index[a-1:b]:
             marks.append([2,row['title'],row['page']])
-    doc.set_toc(marks);doc.set_metadata(dict(title="示波器整机操作手册",author="E-2-Scope 项目组 · AI 辅助设计",subject="装配、烧录、校准与现场操作；内嵌立体模型与完整执行包"))
+    doc.set_toc(marks);doc.set_metadata(dict(title="示波器整机操作手册",author="E-2-Scope 项目组（Codex 辅助编写手册）",subject="装配、烧录、校准与实验操作。程序与图纸来源见随附的《资料依据》。"))
     doc.embfile_add('E2-Scope-kit.zip',archive.read_bytes(),filename='E2-Scope-kit.zip',desc='Offline firmware, software, models and lab materials')
     doc.embfile_add('e2scope.hex',(dest/'firmware/images/e2scope.hex').read_bytes(),filename='e2scope.hex',desc='NUCLEO-H753ZI firmware image')
     count=add_native(doc,index,layout,dest/'立体图鉴/models',exe,work/'prc')

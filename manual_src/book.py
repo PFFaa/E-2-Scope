@@ -75,7 +75,26 @@ def content():
             rows+=ab("复核前端与扫频结果",78,84)
             rows+=ab("开孔、装盒与闭盖检查",72,78)
         rows+=group(name,bench[(i+1)*6:(i+2)*6],None,"整机验收")
-    return rows
+    teaching = json.loads((ROOT / "teaching.json").read_text(encoding="utf-8"))
+    if len(teaching) != len(rows):
+        raise ValueError("The teaching edition must cover every illustrated page")
+    revised = []
+    for i, (section, page, folder, tag) in enumerate(rows, 1):
+        lesson = teaching[str(i)]
+        actions, observations = zip(*lesson["steps"])
+        test_label = re.match(r"^([BHSDRFP][1-4]) ·", page["title"])
+        page = dict(page, title=lesson["title"], lead=lesson["lead"],
+                    test_label=test_label[1] if test_label else "",
+                    steps=actions, observations=observations, fix=lesson["fix"])
+        section = {
+            "整机接入、抓帧与校准": "让主板读到电压并换算成伏数",
+            "沿一帧读懂完整参考代码": "跟着一次测量读程序",
+            "复核前端与扫频结果": "换几个频率，再检查前端板",
+            "立体认件图鉴（按需查）": "看图找零件",
+            "面板线束与逐级通电": "接好面板上的线，再给前端板通电",
+        }.get(section, section)
+        revised.append((section, page, folder, tag))
+    return revised
 
 STYLE="""
 @page{size:A4;margin:0}*{box-sizing:border-box}html,body{padding:0;margin:0;color:#172e38;font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif}
@@ -95,6 +114,15 @@ pre{margin:2mm 0;padding:2.5mm 3.5mm;background:#193944;color:white;font:15px/1.
 .page:has(.toc) figure{height:106mm}.toc{grid-template-rows:repeat(10,minmax(0,1fr));align-content:stretch;gap:0 5mm;padding:3mm 4mm}.toc a{padding:0;align-items:center;line-height:1.25;font-size:15px}
 @media screen{body{background:#d9e3e2}.page{margin:4mm auto;box-shadow:0 3px 10px #758e8d}}
 """
+STYLE += """
+.page li .observation{display:block;color:#196958;font-size:.92em;line-height:1.4;margin-top:2px}
+.page li{line-height:1.35;font-size:17px;padding:1.15mm 0}
+.page .lead{font-size:16px;line-height:1.4}
+.compact li{font-size:15.3px;line-height:1.3;padding:.75mm 0}
+.compact figure{height:63mm}
+.compact pre{font-size:13.5px}
+"""
+
 def normalize_code(c):return "\n".join(c) if isinstance(c,list) else c
 def page_html(rows):
     sections=[]
@@ -130,19 +158,19 @@ def page_html(rows):
         if idx==1: title="示波器整机操作手册"
         else:title=p["title"]
         notes=''
-        if re.match(r'^(B[1-4]|H[12]|S[12]|D[12]|R[12]|F[12]|P[12]) ·',p['title']):
-            notes='<div class="note">参考仪实读 __________________　作品实读 __________________<br>误差及单位 __________________　照片编号 __________________</div>'
+        if p["test_label"]:
+            notes=f'<div class="note">{p["test_label"]}　实验室仪器读数 __________　作品小屏读数 __________<br>相差多少（带单位）__________　照片名 __________</div>'
         if p['gate']:notes='<div class="note">实读或图名 ________________________　通过 □　回到页 ______　记录人 ______</div>'
         cid=next((code for code,num in codes.items() if num==idx),'')
-        fn='图鉴页可点击图面旋转（桌面 Acrobat Reader）；或打开随书「立体图鉴/index.html」。' if base==ROOT/'atlas' else ''
+        fn='在电脑的 Acrobat Reader 里点图可以转动模型。也可以打开操作包里的「立体图鉴/index.html」。' if base==ROOT/'atlas' else ''
         code=p.get('code'); code=normalize_code(code) if code else ''
         kind=('gate ' if p['gate'] else '')+('cover ' if idx==1 else '')+('tight ' if sum(map(len,steps))+len(p['lead'])+len(p['fix'])+len(p['ok'])>265 or code else '')
         html=f'<section id="p{idx}" class="page {kind}"><header class="bar"><b>E² 杯　/　{e(tag)}　{cid}</b><span>{e(section)}　·　{" + ".join(role)}</span></header><h1>{e(title)}</h1><p class="lead">{cross(p["lead"])}</p><figure>{fig}</figure>'
         if fn:html+='<div class="fignote">'+fn+'</div>'
-        html+='<ol>'+''.join('<li><span>'+cross(a)+'</span></li>' for a in steps)+'</ol>'
+        html+='<ol>'+''.join('<li><span>'+cross(a)+'<span class="observation">'+cross(result)+'</span></span></li>' for a,result in zip(steps,p["observations"]))+'</ol>'
         if code:html+='<pre>'+e(code)+'</pre>'
-        html+=f'<div class="state"><b>做对的样子</b><span>{cross(p["ok"])}</span></div><div class="state fix"><b>对不上时</b><span>{cross(p["fix"])}</span></div>{notes}'
-        html+=f'<footer class="foot"><span>上海海事大学　/　E‑2‑SCOPE　　A 前端　　B 主板　　C 测量</span><strong>{idx:03d} / {len(rows):03d}</strong></footer></section>'
+        html+=f'<div class="state fix"><b>对不上时</b><span>{cross(p["fix"])}</span></div>{notes}'
+        html+=f'<footer class="foot"><span>E‑2‑SCOPE　　A 唐宽侖　　B 潘榕　　C 李中天</span><strong>{idx:03d} / {len(rows):03d}</strong></footer></section>'
         results.append(html)
     return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>示波器整机操作手册</title><style>'+STYLE+'</style><body>'+''.join(results)+'</body></html>', sections
 if __name__=="__main__":

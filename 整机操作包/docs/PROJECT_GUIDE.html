@@ -646,8 +646,8 @@ Get-Content images/SHA256SUMS
 </thead>
 <tbody>
 <tr>
-<td>CLI 找不到板 / 下载失败</td>
-<td>查 JP2[1–2]、CN1 端口、数据线和 ST-LINK 枚举。同一时间只接待刷设备；多台时给脚本加 <code>-SerialNumber 板载探针序列号</code></td>
+<td>找不到主板或写入失败</td>
+<td>只接这一块待查板。核对 JP2 的 STLK 位置、CN1 数据线和设备管理器里的 ST-LINK。<code>-SerialNumber</code> 只复核唯一下载器的编号，接了多个仍会停止。</td>
 </tr>
 <tr>
 <td>背光亮但无文字</td>

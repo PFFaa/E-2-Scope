@@ -8,6 +8,10 @@ The base must be the 204-page issue with its diagrams, page-number font,
 3D annotations and both attachments already installed. The source PDF remains
 untouched. A changed page-number encoding requires a review before release.
 """
+# Archived generator, retained for page-to-page comparison.
+if __name__=="__main__":
+    raise SystemExit("历史版只供查阅。当前手册入口为 E-2-Scope/manual_src/field_pdf.py。")
+
 import argparse
 from pathlib import Path
 import io, math, re

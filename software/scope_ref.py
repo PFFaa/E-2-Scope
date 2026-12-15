@@ -43,6 +43,12 @@ def synth(case, n=8192, fs=None, start=.083):
     return meta, raw
 
 def decode(meta, raw):
+    if type(meta.get("bits")) is not int or meta["bits"] not in (10,12):
+        raise ValueError("必须注明每个读数是 10 位还是 12 位")
+    if not np.issubdtype(raw.dtype,np.integer):
+        raise ValueError("芯片原始读数必须是整数")
+    if type(meta.get("fs_Hz")) not in (int,float):
+        raise ValueError("每秒采样数量必须是数字")
     if float(meta["fs_Hz"])<=0 or not np.isfinite(meta["fs_Hz"]):
         raise ValueError("采样率必须是有效的正数")
     if raw.ndim!=2 or raw.shape[1]!=2 or len(raw)<32 or meta.get("N_pairs",len(raw))!=len(raw):
@@ -51,7 +57,7 @@ def decode(meta, raw):
         raise ValueError("原始码超出位深或帧标记有错误")
     slopes=np.array(meta["slope_V_per_code"],dtype=float)
     intercepts=np.array(meta["intercept_V"],dtype=float)
-    if slopes.shape!=(2,) or intercepts.shape!=(2,) or not np.all(np.isfinite([slopes,intercepts])) or np.any(slopes==0):
+    if slopes.shape!=(2,) or intercepts.shape!=(2,) or not np.all(np.isfinite([slopes,intercepts])) or np.any(slopes>=0) or np.any(slopes<-.1) or np.any(np.abs(intercepts)>25):
         raise ValueError("每通道各须提供有效校准斜率和截距")
     return raw*slopes+intercepts
 
@@ -95,9 +101,9 @@ def measure(volts, fs):
     signed=np.angle((c2[0]-1j*c2[1])*(c1[0]+1j*c1[1]),deg=True)
     result={"valid":True,"frequency_Hz":float(f),"dc_V":float(whole.mean()),
             "rms_total_V":float(np.sqrt(np.mean(whole**2))),"spectrum":pk}
-    if plateau>.70:
+    if plateau>.70 and near_hi.any() and near_lo.any():
         result.update(kind="square",vpp_V=float(whole[near_hi].mean()-whole[near_lo].mean()),duty_pct=float(100*np.mean(whole>=mid)))
-    elif period>7 and .057<np.hypot(*fit(x,3)[:2])/amp<.19 and plateau<.32:
+    elif amp>1e-9 and period>7 and .057<np.hypot(*fit(x,3)[:2])/amp<.19 and plateau<.32:
         result.update(kind="triangle",vpp_V=float(np.sqrt(12)*whole.std()))
     else:
         result.update(kind="sine",vpp_V=float(2*amp))

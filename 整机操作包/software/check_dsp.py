@@ -14,7 +14,7 @@ class Reading(ct.Structure):
     _fields_ += [(k,ct.c_int) for k in ("kind","valid","triggered","periods")]
     _fields_ += [("trace2",ct.c_float*256)]
 
-def run(path):
+def reader(path):
     dll=ct.CDLL(str(Path(path).resolve()))
     ptr=ct.POINTER(ct.c_float)
     dll.scope_analyze.argtypes=[ptr,ptr,ct.c_int,ct.c_float,ct.POINTER(Reading),ct.c_int]
@@ -24,6 +24,10 @@ def run(path):
         out=Reading()
         dll.scope_analyze(x.ctypes.data_as(ptr),y.ctypes.data_as(ptr),len(x),fs,ct.byref(out),fft)
         return out
+    return c_measure
+
+def run(path):
+    c_measure=reader(path)
     count=0
     for tag,(kind,hz,vpp,dc,duty,phase) in CASES.items():
         for start in (.013,.277,.713):

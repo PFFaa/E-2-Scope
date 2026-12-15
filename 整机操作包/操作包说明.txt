@@ -1,11 +1,21 @@
-先打开《示波器整机操作手册.pdf》。第 2 页是可点击的目录。
+E² Scope　离线操作包
 
-第一次桌上还没有快递件，带第 3–6 页去实验室。买来的零件到齐后，再做练习板和主板。页眉的 A 是前端，B 是主板，C 是测量。每个过程核验页有可用笔填的地方。
+只有 PDF 时，在支持附件的阅读器里找到回形针，保存 E2-Scope-kit.zip。把压缩包解压到可写的本地文件夹。不要在压缩包预览窗口里运行程序。
 
-断电、摘卡套、换小帽可以先双击「拔线与JP2演练.html」试手。
+找图
+双击 docs/PROJECT_GUIDE.html，先选最接近手中实物的那一项。图号和 96 页操作手册页码相同。图 8 看屏线是针还是孔。分线已经做好，直接看图 11。
+双击 hardware/ASSEMBLY.html 查安装方向、顶面焊点、背面地线与逐线接点。
+双击 立体图鉴/index.html，用鼠标拖动或滚轮放大。器件模型用来认方向，实际开孔看外壳和板子。
+拔线与JP2演练.html 是旧文件名。换供电来源时可打开看图解，不要求重复实际拔插。
+记录原件保留在自己的文件夹。test_data/records.csv 是空表，先另存再填。
 
-认件时双击「立体图鉴/index.html」，用鼠标转动、滚轮拉近、切换正背面。相关图鉴页在支持 PRC 的桌面 Acrobat Reader 里也可点图转动。普通 PDF 阅读器和打印件保留静态图。模型帮助定位，实际孔位依板上印字及尺量。若手里只有 PDF，可在支持附件的阅读器打开「附件」，保存 E2-Scope-kit.zip 并全部解压。桌面 Firefox 的 PDF 阅读器也有附件面板。
+检查电脑
+在 Windows 64 位系统双击「打开操作终端.cmd」。首次会在 tools 里解出 Python、NumPy 和 pySerial。看到 E2-Scope ready，表示电脑工具可以使用。电脑 C 算法对照还需要桌面 C 编译器。重新编译主板程序需要 Arm GNU 工具链。
 
-Windows x64 双击「打开操作终端.cmd」。首次会在 tools 里解出配好的 Python、NumPy 和 pySerial，随后显示 E2-Scope ready 和 HEX validated。请在可写的本地文件夹操作，不要在 ZIP 预览里运行。按书上当前页使用窗口。若要下载固件，从书中找到正确电源帽位与接线页，脚本优先使用电脑已有的 ST 下载器；找不到时自动解开随包 OpenOCD，按同一镜像写入、逐字节验证并复位。Windows 需能识别 CN1 的 ST-LINK USB 设备。「写入主板.cmd」与书上的 flash.ps1 调用同一个脚本。烧录镜像是 firmware/images/e2scope.hex；编写它的全部源码和所需厂商代码也已附上。
+选择程序
+双击「写入主板.cmd」。1 对应 firmware/images/e2scope.hex，2 对应本目录刚编译的 firmware/build/E2Scope.hex，3 只用于已有团队定稿和清单时。前两种不是团队定稿。
+请先按图 40 查供电，核实这次用的目录、文件指纹和下载器编号。只有文件与板上内容不同时才会出现写入确认。读回相同就看图 43，检查屏幕和按钮。
+如果不想写入，在操作终端中用下面一行只检查文件。它不会访问主板。
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\firmware\flash.ps1 -Kind reference -CheckOnly
 
-纸上演算数字只供辨认，现场记录请填板上与参考仪实际读数。若需要查一根焊线，请打开 hardware/drawings/tables.html；引脚表 pins.csv，桥线表 jumpers.csv。test_data/records.csv 可以复制后填实际读数。资料依据和独立语言复核摘要见同目录「资料依据.md」。
+已有可追溯的实测记录就沿用。电脑示例和参考示波器的照片不计入作品成绩。每次更换实物、接线、程序、校准或供电方式，标清变化，再核对受影响的结果。

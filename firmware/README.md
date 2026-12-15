@@ -2,18 +2,48 @@
 
 适用板为 **NUCLEO-H753ZI / MB1364**，本地屏为微雪 **18366 / ILI9341**。随附 [完整参考镜像](images/e2scope.hex)、[镜像校验值](images/SHA256SUMS) 和全部构建用源文件。首次接线、独立供电、前端校准和各评分点均须在实物上记录结果。完整电路、程序和操作步骤均已提供。记录实际接线、读数及改动，答辩时据实说明成员分工和 AI 所做的工作。
 
-## 拿到板先做这五步
+## 先确认哪份文件属于这台主板
 
-1. 先关信号源输出，捏住圆形信号线的金属外圈，旋松后拔开。捏住 USB 插头的硬壳，把它平直拔出。若还接着实验电源，关输出并取下电源线。板灯熄灭后，按[整机图解操作手册](../整机操作包/示波器整机操作手册.pdf)找 JP2 小帽、接屏与两只按钮；电脑写程序时小帽跨在标着 STLK 或 STLINK 的同排两根针上。主板断电时核对 JP5 的 3V3（1–2）和 JP4 在位；单独给主板上电，量 MCU 电源和 ADC 参考电压。两路前端插头的最低值、最高值均通过整机手册所列检查后，关信号与电源再接 PA6 和 PB1。
-2. 在 Windows 文件资源管理器打开仓库的 **firmware** 文件夹，在地址栏输入 `powershell` 并回车。在该窗口执行下面的命令。脚本先核镜像 SHA-256，再调用 CubeProgrammer 写入、校验、复位。它默认查找 STM32CubeIDE 随附的烧录程序。若用独立安装版本，加 `-Programmer "该程序的完整路径"`。
-   
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\flash.ps1
-   ```
+手册第 3–14 页看接线，第 40 页查主板供电。先关外部信号和所有电源。电脑供电时 JP2 黑色小帽横跨 STLK 一行的 1、2 两针，JP5 选 3V3，JP4 在原位。把数据线接到 CN1。只接一块待查的主板。两路采样信号在第 59 页确认通过之前留在主板外。
 
-3. 确认 CubeProgrammer 的下载和校验都成功，屏幕左上显示 **RUN TIME**。仅给屏接电时看见背光只能说明灯亮。单按 VIEW 应切换 **FFT**，再按回到时域。没有接合格信号时屏幕可显示 **WAIT** 或无效读数。若用图形界面，连接方式选 **ST-LINK / SWD**，打开 `images/e2scope.hex`，勾选写后校验，下载后复位。
-4. 两路模拟输入均先用宽档，前端通过供电、直流零点、无削顶检查后接入主板。用同一输入端的参考示波器核定 CH1 **200 Hz、1.00 Vpp、零偏正弦**。屏幕应显示 **SINE**、稳定波形、实际频率与 Vpp。短按 HOLD，再改变输入，原图和参数应保留。再按恢复。首次只有名义系数，屏显 **NOMINAL**；依照本页校准并保存后再评价精度。
-5. 拔掉 PC 数据线，断电将 JP2 改到 **[7–8] CHGR**，再把独立 5 V USB 电源接 CN1。冷启动重复第 4 步。给这一台设备保存板号、镜像校验、参考仪器设置、屏幕画面和一帧原始数据。
+在下面的表里选一行。**操作包和仓库有各自的 firmware 目录。在哪份源码里编译，就在哪个目录核对和写入。**
+
+|窗口选项|要用的文件|先认清来源|
+|---|---|---|
+|1 · reference|`images/e2scope.hex`|随包参考版。校验值见 `images/SHA256SUMS`|
+|2 · build|`build/E2Scope.hex`|这份源码编译成功后才可用。`build/build.json` 记下编译器、源码和程序指纹|
+|3 · release|`release/E2Scope.hex`|团队核实实测内容并封存后才有。`release/release.json` 必须能对上提交、实物和审核记录|
+
+### 只想核对文件，不接主板
+
+在所选 `firmware` 文件夹的地址栏键入 `powershell`。按回车打开窗口。这里用选项 2 举例，选项 1 或 3 就把 `build` 换成对应的英文名称。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\flash.ps1 -Kind build -CheckOnly
+```
+
+看到 `HEX validated` 只说明文件通过校验。记下完整路径和 SHA-256，这串字符用来比较两份文件是否逐字节相同。若出现“编译后代码已经变化”，从当前源码重新编译。不要临时拿另一个目录的文件补上。
+
+### 要看板上的内容，或确实需要更新
+
+1. 在操作包顶层双击「写入主板.cmd」。出现 1、2、3 三个选项。仓库根目录下的源码则从它自己的 `firmware` 窗口运行下方命令。
+2. 输入选项编号。窗口显示路径、指纹和写入范围。只想查板上原有程序时可用第二行，只比对，不写入。
+3. 对照实物核实下载器和芯片编号。窗口提示已匹配，就直接看小屏。连接多个下载器、型号不对或读回失败时先停下。
+4. 仅在确实要更新时，输入窗口给出的两段字符确认。已经测过的板先保存 `CALSEE` 输出。按回车留空可取消。
+5. 等窗口显示读回一致。中断后先重做只读比对。不要整片擦除，第二个存储区有校准记录。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\flash.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\flash.ps1 -Kind build -CompareOnly
+```
+
+上面两行任选一行。安装在其他位置的工具可用 `-Programmer "完整的 STM32_Programmer_CLI.exe 路径"` 指定。操作包在没有厂商工具时可显式使用 `-Offline`，需要已识别的下载器驱动。图形操作见手册第 42 页。一次只用一种方法，文件和目标板必须相同。
+
+### 读回之后还要查运行
+
+- 看到 `RUN TIME`，说明小屏能显示界面。只有背光时先看屏线与复位。没有输入时显示 `WAIT` 可以接受。
+- 红钮应能暂停、恢复，黑钮短按应能切换频谱。按第 44–45 页读 `INFO` 和 `CALSEE`，核对错误数和板号。没有可靠校准时的 `NOMINAL` 表示按设计值换算。
+- 实测和原图对应后才考虑团队定稿。已核对的版本不再写第二遍。第 89 页才切换到充电头供电。
 
 ## 屏幕、按钮与档位
 
@@ -29,7 +59,7 @@
 
 ## 在任一电脑重新构建
 
-需要 Python 3.9+ 和含 newlib-nano 的 GNU Arm 交叉工具链，例如 STM32CubeIDE 附带的 GNU Tools for STM32。本项目实际构建版本为 **14.3.1**。HAL、CMSIS、芯片头文件和启动汇编都随源码提供，构建全程可离线。在 `firmware` 目录执行：
+需要 Python 3.10+ 和含 newlib-nano 的 GNU Arm 交叉工具链，例如 STM32CubeIDE 附带的 GNU Tools for STM32。本项目实际构建版本为 **14.3.1**。HAL、CMSIS、芯片头文件和启动汇编都随源码提供，构建全程可离线。在 `firmware` 目录执行：
 
 ```powershell
 python build.py
@@ -91,3 +121,22 @@ ADC 外部触发的单次时间预算可以手算。普通档 15 MHz ÷ 1.50 MHz
 | 冷启动无显示 | 拔电核 JP2[7–8]、CN1 供电与 3V3，重新启动，把独立电源结果和 PC 调试供电结果分开记录 |
 
 逐块代码说明见[从一个 BNC 样本读到屏幕](CODE_GUIDE.md)。第三方源码版本和许可证见[依赖来源](VENDOR.md)。
+
+## 实物和实测核对完毕后，怎样保留团队定稿
+
+在团队 Git 仓库的 `firmware` 目录操作。解压版可以读取已封存的文件，不能替团队建立定稿。以下命令只在电脑上整理文件，不会改动主板。
+
+1. 在同目录用 `python program.py --kind build --check` 查看本次构建的完整 SHA-256。它应与参加实测的那块板所留的文件指纹完全相同。有差异时先查实际编译目录。
+2. 在此目录用 `git status --short -- .` 查源码。如果最近改过待编译的文件，请先核对这些变化与实测的关系。源码、构建说明和版本记录应已提交。
+3. 团队确认实物编号、已采用源码、实测原件和负责人后，在 PowerShell 输入下列命令。输入的板号要与实测表一致。原件用团队可查的相对位置或记录编号，避免个人目录和隐私信息。
+
+```powershell
+$version = git rev-parse HEAD
+$board = Read-Host '输入实测表上的主板编号'
+$evidence = Read-Host '输入已核实的实测资料位置或记录编号'
+$owner = Read-Host '输入实际核对人员'
+python program.py --freeze $version $board $evidence $owner
+```
+
+4. 用 `python program.py --kind release --check` 核对 `release/E2Scope.hex` 与 `release/release.json`。清单给出采用的源码提交号、编译器和文件指纹。已有定稿目录时工具会停下，不能覆盖旧定稿。
+5. 把核实好的定稿与材料一起纳入版本管理。加入报告和附件后，另记提交材料的 Git 提交号。两处提交号用途不同。板上内容已匹配时无需重新写入。

@@ -1,2 +1,4 @@
-# SHA256SUMS.txt and the embedded ZIP cover the exact shipped bytes.
-* -text
+# The PDF attachment and file hashes cover exact shipped bytes, including Windows line endings.
+* -text whitespace=cr-at-eol
+# Original template Markdown uses two-space hard line breaks. Keep those bytes.
+reference/official/** -whitespace

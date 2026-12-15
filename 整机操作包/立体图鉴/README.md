@@ -15,7 +15,6 @@
 
 ## 模型与印刷图版
 
-[模型目录](models/) 中每件一个 GLB。网格使用 glTF 2.0 标准米制、Y 轴朝上，含三角索引、顶点、法线、材质及颜色。GLB 的 `extras` 写入器件 ID、规格、依据与热点坐标。[catalogue.json](catalogue.json) 按 ID 关联文件和中文名。[pages.json](pages.json) 中每页的 `parts` 按本页模型顺序给出 ID，`art` 对应整页静态识别图。第 6、12、18、24 页要求实物交叉核验。`offline` 下的脚本提供与 GLB 完全相同的字节，让浏览器用本地文件打开时也能载入模型。
+[模型目录](models/) 中每件一个 GLB。网格使用 glTF 2.0 标准米制、Y 轴朝上，含三角索引、顶点、法线、材质及颜色。GLB 的 `extras` 写入器件 ID、规格、依据与热点坐标。[catalogue.json](catalogue.json) 按 ID 关联文件和中文名。离线图鉴中的 62 个模型均可直接旋转。手册中的 24 个内嵌模型是配合相应步骤的另一种查看方式。模型只辅助认件，接线以前请按板上印字、万用表和对应接点确认。
 
-在本目录执行 `python -B -X utf8 build_atlas.py` 可用 Python 标准库重建全部模型与图版。执行 `python -B -X utf8 verify_assets.py` 可核对三角索引、法线、所有印刷图、62 份独立模型与对应的离线副本。
-
+目录 offline 下的脚本提供与 GLB 相同的模型字节，电脑用浏览器直接双击打开时也能加载。

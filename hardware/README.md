@@ -1,6 +1,6 @@
 # 硬件制作
 
-[打开本地装配手册](ASSEMBLY.html)。按「练习板试焊 → 参赛板基准 → 两路前端 → 独立上电 → 接入 ADC → 装盒、校准」走一遍。下载整个仓库后双击 HTML 可离线阅读。
+[打开本地装配手册](ASSEMBLY.html)。已经试过的焊接不再练习。先核实参赛板的元件和两路接线。输入板先单独通电。撤掉电源夹后改由主板供电，在主板外量完六组输出才断电接入。校准和实测通过后装盒复测。下载整个仓库后双击 HTML 可离线阅读。
 
 |需要做什么|打开|
 |---|---|
@@ -11,4 +11,3 @@
 |理解计算或查固件引脚|[硬件计算](TECHNICAL_REVIEW.md) · [配套接口](../project/INTERFACE_CONTROL.md)|
 
 新增装配资料按 1 主板、1 屏、3 颗装机及 2 颗备用运放设计。测试页的预期值用于定位故障，实测值由队员在对应机号下记录。图纸均可直接编辑 SVG；重生图表依次运行 `python drawings/board.py`、`python drawings/schematic.py`、`python drawings/guide.py`，最后在浏览器打开并打印 `drawings/print.html`。
-

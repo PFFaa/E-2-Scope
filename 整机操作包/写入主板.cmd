@@ -1,4 +1,8 @@
 @echo off
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0firmware\flash.ps1"
-if errorlevel 1 echo Programming failed. Keep this window open to read the reason.
-pause
+setlocal
+set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0firmware\flash.ps1" %*
+set "rc=%errorlevel%"
+if not "%rc%"=="0" echo Operation stopped. Read the reason above.
+if "%~1"=="" pause
+exit /b %rc%

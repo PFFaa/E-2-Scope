@@ -1,0 +1,9 @@
+# Preserve embedded assets and manifests byte for byte in the offline kit.
+*.hex -text
+*.prc -text
+*.pdf -text
+*.zip -text
+*.svg text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=lf
+整机操作包/** -text

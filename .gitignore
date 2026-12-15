@@ -41,6 +41,8 @@ Thumbs.db
 JLinkLog.txt
 Debug/
 Release/
+!/firmware/release/
+!/整机操作包/firmware/release/
 build/
 cmake-build-*/
 .pio/

@@ -1,6 +1,6 @@
 # 电脑端生成、回放与板端算法对照
 
-先装 Python 3 和 NumPy。在仓库根目录运行：
+使用操作包时，双击「打开操作终端.cmd」即可在解压目录使用 Python 和 NumPy。使用自己的电脑环境时，在仓库根目录先运行以下命令的第一行安装依赖。后两行仅用于没有实物记录、需要核对软件时。
 
 ```powershell
 python -m pip install -r software/requirements.txt
@@ -30,10 +30,22 @@ python software/check_dsp.py /tmp/e2scope-dsp.so
 
 [实机烧录与串口记录](../firmware/README.md) · [实验数据保存方式](../test_data/README.md)
 
+### 用这次的 C 源码与 Python 处理同一批数据
+
+在 Windows 需要 Visual Studio 的“使用 C++ 的桌面开发”组件，其他平台使用系统 C 编译器。它编译的是本机可运行的算法库，不向开发板发命令。
+
+```powershell
+python software/compare_frame.py
+python software/compare_frame.py test_data/run01/B1
+python software/frame_mean.py test_data/run01/B1
+```
+
+第一行只做电脑检查，覆盖 48 组生成输入和 9 种异常。第二行和第三行需要先取得下面的真实文件。第二行比较两种算法，第三行列出各通道未经换算的平均数字。校准时用稳定直流采样，不能把示例中的交流波形用作校准点。
+
 ### 抓一帧真实数据
 
-1. 让屏幕已捕获有效波形，通过主板的 ST-LINK USB 数据口连接电脑，找出对应虚拟 COM 口，关闭占用该端口的串口监视器。
-2. 首次使用在线抓取时运行 `python -m pip install pyserial`。例如对应 COM5，运行 `python software/capture.py --port COM5 test_data/run01/B1`。脚本以 115200 波特发 DUMP，保留原始串口文本，并按帧中真实的位深、采样率、原始双路码和校准系数生成 JSON/CSV。
+1. 让屏幕捕获有效波形。按红钮暂停，确认左上角显示 HOLD，通过主板的 ST-LINK USB 数据口连接电脑，找出对应虚拟 COM 口，关闭占用该端口的串口监视器。
+2. 若自己的环境缺少串口库，可运行 `python -m pip install pyserial`。例如对应 COM5，运行 `python software/capture.py --port COM5 test_data/run01/B1`。脚本以 115200 波特发 DUMP，保留原始串口文本，并按帧中真实的位深、采样率、原始双路码和校准系数生成 JSON/CSV。
 3. 已有原始终端日志，可运行 `python software/capture.py --log B1_uart.txt test_data/run02/B1`。接收记录需含 BEGIN、表头、连续样对和 END。返回 NO FRAME 就恢复 RUN、取得稳定帧后重试。帧异常或名义系数不可当作校准完的精度记录。
 4. 运行 `python software/scope_ref.py replay test_data/run01/B1`，用同帧对照装置屏；另记录信号输入端参考仪真值。对齐这一帧再看 DC/RMS 与相位。
 

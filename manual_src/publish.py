@@ -1,4 +1,8 @@
 """Build kit tree and PDF with native PRC objects and a full extractable ZIP."""
+# Archived generator, retained for page-to-page comparison.
+if __name__=="__main__":
+    raise SystemExit("历史版只供查阅。当前手册入口为 E-2-Scope/manual_src/field_pdf.py。")
+
 import argparse,hashlib,json,shutil,sys,zipfile
 from pathlib import Path
 import pymupdf as pdf
